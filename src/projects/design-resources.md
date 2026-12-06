@@ -6,6 +6,8 @@ date: 2019-12-18T00:00:00.000Z
 description: List of design resources created by me for anyone that might want to see it.
 tags: Design, Resources, Tools
 timePeriod: Updating every few months
+cardTitle: Design resources
+cardLine: "Books, tools and links I recommend"
 ---
 #### Apologies as most of these do not have links.
 

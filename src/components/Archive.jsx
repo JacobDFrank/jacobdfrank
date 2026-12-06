@@ -15,7 +15,9 @@ const POST_ARCHIVE_QUERY = graphql`
             URLpath
             published
             date
-            description
+            cardTitle
+            cardLine
+            thumbnail
           }
         }
       }
@@ -45,6 +47,19 @@ const Archive = () => {
     };
 
     section.addEventListener('mousemove', onMouseMove, { passive: true });
+
+    // ── Land on "Past projects" when arriving via /#projects ──────────────────
+    // Case-study breadcrumbs link here with a full page load. Gatsby would
+    // otherwise restore the old scroll position saved for "/" (often the
+    // bottom half of the page), so scroll to the section explicitly once
+    // layout has settled.
+    let hashTimer;
+    if (window.location.hash === '#projects') {
+      hashTimer = setTimeout(() => {
+        const top = section.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'auto' });
+      }, 50);
+    }
 
     // ── GSAP staggered entrance ────────────────────────────────────────────────
     let cancelled = false;
@@ -83,6 +98,7 @@ const Archive = () => {
 
     return () => {
       cancelled = true;
+      clearTimeout(hashTimer);
       section.removeEventListener('mousemove', onMouseMove);
       batchTriggers.forEach((t) => t.kill());
     };
@@ -91,10 +107,11 @@ const Archive = () => {
   const { allMarkdownRemark } = data;
 
   return (
-    <section className="projects grid" id="projects" ref={sectionRef}>
+    // Image cards: rounded thumbnail + short title + one line of text.
+    <section className="projects grid projects--image-cards" id="projects" ref={sectionRef}>
       <h2 className="projectListing--title">Past projects</h2>
       {allMarkdownRemark.edges.map((project) => {
-        const { title, URLpath, description } = project.node.frontmatter;
+        const { title, URLpath, cardTitle, cardLine, thumbnail } = project.node.frontmatter;
         return (
           <div
             className="grid__col grid__col--1-of-3 grid__col--m-1-of-2"
@@ -102,8 +119,19 @@ const Archive = () => {
           >
             <div className="project">
               <Link to={`/projects${URLpath}`}>
-                <h3 className="projectListing--project-title">{title}</h3>
-                <span className="projectListing--project-text">{description}</span>
+                <div className="project-card__thumb">
+                  {thumbnail ? (
+                    <img src={thumbnail} alt="" loading="lazy" />
+                  ) : (
+                    <span className="project-card__thumb-fallback" aria-hidden="true">
+                      {(cardTitle || title).charAt(0)}
+                    </span>
+                  )}
+                </div>
+                <h3 className="projectListing--project-title">{cardTitle || title}</h3>
+                {cardLine && (
+                  <span className="project-card__line">{cardLine}</span>
+                )}
               </Link>
             </div>
           </div>

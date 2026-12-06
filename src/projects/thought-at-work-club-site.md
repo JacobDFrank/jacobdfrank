@@ -8,6 +8,9 @@ description: >-
   conference.
 tags: DESIGN / DEV / MANAGEMENT
 timePeriod: March-April 2019
+cardTitle: Thought at Work
+cardLine: "Site for a 400+ person event"
+thumbnail: '/img/upcoming-events-page.png'
 ---
 
 ![Upcoming Events Page](/img/upcoming-events-page.png "Upcoming Events Page")

@@ -56,15 +56,10 @@ main.page-entrance > * {
     }
 }
 
-.page-entrance-footer-wrap {
-    animation: page-entrance-blur $page-entrance-duration $page-entrance-ease both;
-    animation-delay: var(--page-entrance-footer-delay, calc(3 * #{$page-entrance-stagger}));
-}
-
 @media (prefers-reduced-motion: reduce) {
 
     main.page-entrance > *,
-    .page-entrance-footer-wrap {
+    .footer--container {
         animation: none;
         opacity: 1;
         filter: none;
@@ -332,6 +327,65 @@ header {
     }
 }
 
+// ── Image-card layout (experimental, toggled from Archive.jsx) ───────────────
+// Small rounded thumbnail + short title + tags; descriptions hidden.
+.projects--image-cards {
+    .project > a {
+        justify-content: flex-start;
+        padding: 1.5rem;
+    }
+
+    .projectListing--project-title {
+        font-size: 3rem;
+        padding-bottom: 1rem;
+    }
+}
+
+.project-card__thumb {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1.75rem;
+    border-radius: 12px;
+    border: 2px solid rgba($color-primary, 0.35);
+    overflow: hidden;
+    background: rgba($color-primary, 0.06);
+    transition: border-color 0.15s ease;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+    .project:hover & {
+        border-color: rgba($color-background, 0.55);
+    }
+}
+
+.project-card__thumb-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-family: $display;
+    font-size: 8rem;
+    line-height: 1;
+}
+
+.project-card__line {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: $sans-serif;
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
 section.content {
     img {
         width: auto;
@@ -400,48 +454,58 @@ section.content {
 }
 
 
+// ── Footer: fixed bar pinned to the bottom of the viewport ───────────────────
+// Rendered outside .page-entrance-shell (see Layout.jsx) so no transformed
+// ancestor breaks position: fixed. The orange (z-index 1000) floats over it
+// and doesn't collide with it.
+$footer-height: 56px;
+
+body {
+    // Room so the last bit of page content can scroll clear of the bar.
+    padding-bottom: calc(#{$footer-height} + env(safe-area-inset-bottom, 0px));
+}
+
 .footer {
-    &--links {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    flex-direction: column;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    font-size: 2.25rem;
-
-    @media screen and (min-width: $xs) {
-        >* {
-            &:not(:first-child) {
-                margin-left: 4rem;
-            }
-        }
-        flex-direction: row;
-    }
-
-    }
-    &--link {
-        margin-bottom: 2rem;
-        width: fit-content;
-    }
     &--container {
-        max-width: 900px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 500;
+        height: calc(#{$footer-height} + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        border-top: 1px solid rgba($color-primary, 0.2);
+        background: rgba($color-background, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        animation: page-entrance-blur $page-entrance-duration $page-entrance-ease both;
+        animation-delay: calc(3 * #{$page-entrance-stagger});
+    }
+
+    &--links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4rem;
         width: 100%;
+        max-width: 900px;
         margin: 0 auto;
-        padding: 10rem 2rem 4rem;
+        padding: 0 2rem;
+        box-sizing: border-box;
+        font-size: 2rem;
 
         @media screen and (max-width: $small-width) {
-            padding: 6rem $side-padding-small 4rem;
-        }
-        @media screen and (max-width: 400px) {
-            padding: 4rem $side-padding-small 3rem;
-            -webkit-box-orient: vertical;
-            -webkit-box-direction: normal;
-            -ms-flex-direction: column;
-            flex-direction: column;
+            gap: 3rem;
+            padding: 0 $side-padding-small;
         }
     }
-    
+
+    &--link {
+        width: fit-content;
+    }
 }
 
 // ── Intro section ─────────────────────────────────────────────────────────────

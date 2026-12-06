@@ -9,6 +9,9 @@ description: >-
   features.
 tags: 'Design management, product, UI design'
 timePeriod: August 2019 - Present
+cardTitle: SF Service Guide
+cardLine: "Leading volunteer designers"
+thumbnail: '/img/sfsg-homev2.png'
 ---
 
 <br>
