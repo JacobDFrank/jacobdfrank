@@ -2,12 +2,12 @@
 URLpath: /firefly-generation-history
 title: Firefly Generation History
 published: true
-date: 2025-02-15
+date: 2024-12-01
 description: Designed Generation History's shift from browser cache to cloud,
   delivering persistent asset storage and cross-app access for 900M+ Firefly
   generations.
 tags: Adobe / Product Design
-timePeriod: Jan–Feb 2025
+timePeriod: '2024'
 cardTitle: Generation History
 cardLine: Firefly generations, saved to the cloud
 thumbnail: '/generationHistory/Main%20gen%20history.png'

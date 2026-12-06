@@ -18,7 +18,6 @@ const stickerDate = (timePeriod, date) => {
 const POST_ARCHIVE_QUERY = graphql`
   query ArchiveQuery {
     allMarkdownRemark(
-      limit: 6,
       filter: { fileAbsolutePath: { regex: "/projects/" }, frontmatter: { published: { ne: false } } },
       sort: { frontmatter: { date: DESC } }
     ) {

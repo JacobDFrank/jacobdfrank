@@ -1,7 +1,7 @@
 ---
 URLpath: /TAW
 title: Thought at Work 2016-2018
-published: true
+published: false
 date: '2018-09-02'
 description: 'Project managed, lead design, web development for a 300+ attendee conference.'
 tags: Design / Dev / Manager
