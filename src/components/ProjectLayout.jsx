@@ -7,7 +7,6 @@ import StatsCountUp from './StatsCountUp';
 import OrangeGlobe from './OrangeGlobe';
 import OrangeEffects from './OrangeEffects';
 import { OrangeProvider } from '../contexts/OrangeContext';
-import HomeFluidBackground from '../components/HomeFluidBackground';
 import { graphql } from 'gatsby';
 
 const ArrowLeft = () => (
@@ -90,7 +89,6 @@ const ProjectLayout = ({ data, location }) => {
   return (
     <OrangeProvider>
       <OrangeEffects variant="small" />
-      <HomeFluidBackground />
       <OrangePortal />
 
       <Layout location={location}>
@@ -147,7 +145,7 @@ const ProjectLayout = ({ data, location }) => {
                 )}
 
                 <nav className="cs-hn cs-hn--breadcrumb" aria-label="Breadcrumb">
-                  <a href="/" className="cs-hn__crumb-home">Jacob Frank</a>
+                  <a href="/#projects" className="cs-hn__crumb-home">Jacob's projects</a>
                   <span className="cs-hn__sep" aria-hidden="true">/</span>
                   <span className="cs-hn__crumb-current">{title}</span>
                 </nav>

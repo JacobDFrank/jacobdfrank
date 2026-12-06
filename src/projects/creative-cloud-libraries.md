@@ -8,6 +8,9 @@ description: Led design in expanding Creative Cloud Libraries, adding save to
   experience using Spectrum.
 tags: Adobe / Product Design
 timePeriod: 2023–2024
+cardTitle: CC Libraries
+cardLine: "Save to Libraries for Firefly"
+thumbnail: '/libraries/Move%20to%20library%20dialog.png'
 ---
 
 <div class="cs-nav-anchor" id="overview" data-label="Overview"></div>

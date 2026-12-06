@@ -226,6 +226,32 @@ const startDrift = (orangeRef, isSettledRef, opts = {}) => {
 
   const glRipple = initRippleGL();
 
+  // Viewport probe: a hidden position:fixed box pinned to all four edges.
+  // Its size is exactly the containing block the orange is laid out in.
+  // window.innerHeight is unreliable on iOS (Chrome/Safari): it can report the
+  // toolbar-visible height while fixed elements use the larger collapsed-toolbar
+  // area, leaving the orange floating above the bottom of the screen.
+  const probe = document.createElement('div');
+  Object.assign(probe.style, {
+    position:      'fixed',
+    top:           '0',
+    left:          '0',
+    right:         '0',
+    bottom:        '0',
+    visibility:    'hidden',
+    pointerEvents: 'none',
+    zIndex:        '-1',
+  });
+  probe.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(probe);
+  const viewport = () => {
+    const r = probe.getBoundingClientRect();
+    return {
+      w: r.width  || window.innerWidth,
+      h: r.height || window.innerHeight,
+    };
+  };
+
   // ── Physics loop ──────────────────────────────────────────────────────────
   const physicsLoop = () => {
     animId = requestAnimationFrame(physicsLoop);
@@ -242,8 +268,9 @@ const startDrift = (orangeRef, isSettledRef, opts = {}) => {
       posX += velX;
       posY += velY;
 
-      const maxX = window.innerWidth  - orangeW;
-      const maxY = window.innerHeight - orangeH;
+      const vp   = viewport();
+      const maxX = vp.w - orangeW;
+      const maxY = vp.h - orangeH;
       let onFloor = false;
 
       if (posY >= maxY) {
@@ -293,8 +320,9 @@ const startDrift = (orangeRef, isSettledRef, opts = {}) => {
       const SIZE = size || 107;
       orangeW = SIZE;
       orangeH = SIZE;
-      posX    = window.innerWidth  - SIZE - 24;
-      posY    = window.innerHeight - SIZE - 24;
+      const vp = viewport();
+      posX    = vp.w - SIZE - 24;
+      posY    = vp.h - SIZE - 24;
     } else {
       const r = el.getBoundingClientRect();
       posX    = r.left;
@@ -412,6 +440,7 @@ const startDrift = (orangeRef, isSettledRef, opts = {}) => {
     cancelAnimationFrame(animId);
     if (glRipple) glRipple.clear();
     if (glRipple) glRipple.destroy();
+    probe.remove();
     window.removeEventListener('mousemove', onDragMove);
     window.removeEventListener('mouseup',   onDragEnd);
     window.removeEventListener('touchmove', onDragMove);
