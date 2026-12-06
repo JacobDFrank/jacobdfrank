@@ -7,7 +7,7 @@ description: Led design expanding Creative Cloud Projects across Ps, Ai, Id,
   Firefly, and Adobe Home. Plus enterprise features for organizations with
   hundreds of projects.
 tags: Adobe / Product Design
-timePeriod: April 2020 – April 2025
+timePeriod: 2024–2025
 cardTitle: CC Projects
 cardLine: "Shared projects across CC apps"
 thumbnail: '/ccProjects/hero%20image.png'

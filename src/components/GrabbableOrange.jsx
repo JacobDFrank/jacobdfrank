@@ -407,6 +407,12 @@ const GrabbableOrange = ({
               pressed ? 'grab-orange__body--pressed' : '',
             ].filter(Boolean).join(' ')}
           >
+            {canGrab && ready && (
+              // Game-style "pick me up" glow behind the orange in its spot.
+              <span className="grab-orange__pulse" aria-hidden="true">
+                <span className="grab-orange__pulse-ring" />
+              </span>
+            )}
             <OrangeGlobe ref={globeRef} spin={spin} onReady={() => setReady(true)} />
             {children}
             {canGrab && (

@@ -8,7 +8,7 @@ description: >-
   for those at risk of homelessness. Created design system and lead multiple
   features.
 tags: 'Design management, product, UI design'
-timePeriod: August 2019 - Present
+timePeriod: 2019–2021
 cardTitle: SF Service Guide
 cardLine: "Leading volunteer designers"
 thumbnail: '/img/sfsg-homev2.png'

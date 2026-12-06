@@ -41,11 +41,27 @@ const OrangeJuiceCursor = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return undefined;
     }
+    // Phones and tablets: no custom cursor (a tap would leave it parked on
+    // the screen). Only for a real mouse or trackpad.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return undefined;
+    }
 
     setActive(true);
     document.body.classList.add('has-juice-cursor');
 
+    // Touch on a hybrid device (touchscreen laptop) sends emulated mouse
+    // events after a tap: hide the cursor and ignore those for a moment.
+    let touchUntil = 0;
+    const onPointer = (e) => {
+      if (e.pointerType !== 'touch') return;
+      touchUntil = performance.now() + 1000;
+      setPos({ x: -100, y: -100 });
+    };
+    const fromTouch = () => performance.now() < touchUntil;
+
     const onMove = (e) => {
+      if (fromTouch()) return;
       setPos({ x: e.clientX, y: e.clientY });
       const under = document.elementFromPoint(e.clientX, e.clientY);
       const next = isInteractiveTarget(under);
@@ -53,7 +69,7 @@ const OrangeJuiceCursor = () => {
     };
 
     const onDown = (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || fromTouch()) return;
       setPressed(true);
       setBurstDroplets(buildJuiceDroplets(10));
       setBurstKey((k) => k + 1);
@@ -68,6 +84,7 @@ const OrangeJuiceCursor = () => {
       setPressed(false);
     };
 
+    window.addEventListener('pointerdown', onPointer, { capture: true, passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
@@ -75,6 +92,7 @@ const OrangeJuiceCursor = () => {
 
     return () => {
       document.body.classList.remove('has-juice-cursor');
+      window.removeEventListener('pointerdown', onPointer, { capture: true });
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mousedown', onDown);
       window.removeEventListener('mouseup', onUp);

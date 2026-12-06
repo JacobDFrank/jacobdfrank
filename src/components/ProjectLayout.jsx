@@ -115,7 +115,10 @@ const ProjectLayout = ({ data, location }) => {
                 )}
 
                 <nav className="cs-hn cs-hn--breadcrumb" aria-label="Breadcrumb">
-                  <a href="/#projects" className="cs-hn__crumb-home">Jacob's projects</a>
+                  <a href="/#projects" className="cs-hn__crumb-home">
+                    <span className="cs-hn__crumb-long">Jacob's projects</span>
+                    <span className="cs-hn__crumb-short">Projects</span>
+                  </a>
                   <span className="cs-hn__sep" aria-hidden="true">/</span>
                   <span className="cs-hn__crumb-current">{title}</span>
                 </nav>

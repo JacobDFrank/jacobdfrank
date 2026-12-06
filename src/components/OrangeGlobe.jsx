@@ -71,6 +71,8 @@ const loadAssets = () => {
 
 // Still pose for the homepage: stem up and slightly toward the viewer.
 const STILL_Y = 0.9;
+// Forward tilt (radians): enough to see the stem from the front.
+const TILT_X = 0.78;
 
 const OrangeGlobe = forwardRef(({ spin = false, onReady }, ref) => {
   const mountRef = useRef(null);
@@ -117,7 +119,8 @@ const OrangeGlobe = forwardRef(({ spin = false, onReady }, ref) => {
       scene.add(rim);
 
       const axis = new THREE.Group();
-      axis.rotation.set(0.28, 0, -0.2);
+      // Tipped toward the viewer so the green stem on top shows.
+      axis.rotation.set(TILT_X, 0, 0.08);
       scene.add(axis);
       const globe = new THREE.Group();
       globe.rotation.y = STILL_Y;

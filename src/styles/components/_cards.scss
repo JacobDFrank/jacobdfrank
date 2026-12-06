@@ -93,9 +93,10 @@
     font-style: normal;
     font-weight: 400;
     font-size: 0.55em;
-    letter-spacing: 0.04em;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: 0.04em;
+    // Instrument Serif has one weight: a hairline stroke thickens it two steps.
+    -webkit-text-stroke: 0.045em currentColor;
     color: $color-primary;
     margin-bottom: 0.15em;
 }
@@ -110,6 +111,8 @@
     font-size: 2.4rem;
     line-height: 1.2;
     color: rgba($color-paper, 0.82);
+    // One step heavier (hairline stroke; the serif has a single weight).
+    -webkit-text-stroke: 0.35px currentColor;
     transition: color 0.2s ease;
 
     .project:hover & { color: $color-primary; }
@@ -123,6 +126,9 @@
     right: -1.25rem;
     --size: 6.25em;
     font-size: 1.35rem;
+
+    // Year ranges sit on two lines ("2019–" / "2021").
+    &--range .sticker__content { line-height: 1.05; }
 }
 
 .project:focus-visible {

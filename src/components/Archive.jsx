@@ -2,8 +2,18 @@ import React, { useEffect, useRef } from 'react';
 import { useStaticQuery, graphql, Link } from 'gatsby';
 import Sticker from './Sticker';
 
-// Year-sticker colours, cycled across the grid.
+// Date-sticker colours, cycled across the grid.
 const STICKER_COLORS = ['yellow', 'red', 'white', 'green'];
+
+// A project's date sticker: its year range ("2019–2021") when timePeriod is
+// one, otherwise the year of its date.
+const RANGE = /^(\d{4})\s*[–-]\s*(\d{4})$/;
+const stickerDate = (timePeriod, date) => {
+  const m = RANGE.exec(String(timePeriod || '').trim());
+  if (m) return { text: <>{m[1]}–<br />{m[2]}</>, label: `From ${m[1]} to ${m[2]}`, range: true };
+  const year = date ? String(date).slice(0, 4) : null;
+  return year ? { text: year, label: `From ${year}`, range: false } : null;
+};
 
 const POST_ARCHIVE_QUERY = graphql`
   query ArchiveQuery {
@@ -19,6 +29,7 @@ const POST_ARCHIVE_QUERY = graphql`
             URLpath
             published
             date
+            timePeriod
             cardTitle
             cardLine
             thumbnail
@@ -106,8 +117,8 @@ const Archive = () => {
     <section className="projects grid projects--poster" id="projects" ref={sectionRef}>
       <h2 className="projectListing--title">A few past projects</h2>
       {projects.map((project, i) => {
-        const { title, URLpath, cardTitle, cardLine, thumbnail, date } = project.node.frontmatter;
-        const year = date ? String(date).slice(0, 4) : null;
+        const { title, URLpath, cardTitle, cardLine, thumbnail, date, timePeriod } = project.node.frontmatter;
+        const when = stickerDate(timePeriod, date);
         const name = cardTitle || title;
         return (
           <div className="grid__col" key={URLpath}>
@@ -124,16 +135,16 @@ const Archive = () => {
                   <span className="project-card__num" aria-hidden="true">{i + 1}.</span>
                   {name}
                 </h3>
-                {year && (
+                {when && (
                   <Sticker
                     shape="circle"
                     color={STICKER_COLORS[i % STICKER_COLORS.length]}
                     tilt={i % 2 ? 9 : -9}
                     delay={0.15 + i * 0.06}
-                    className="project-card__year"
-                    aria-label={`From ${year}`}
+                    className={`project-card__year${when.range ? ' project-card__year--range' : ''}`}
+                    aria-label={when.label}
                   >
-                    {year}
+                    {when.text}
                   </Sticker>
                 )}
               </div>

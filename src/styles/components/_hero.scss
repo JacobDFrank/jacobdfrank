@@ -62,6 +62,12 @@ $hero-g-max: 600px;
     width: var(--g);
     height: var(--g);
     will-change: transform, opacity;
+
+    // Phones: the orange is 20px smaller (the type keeps its size).
+    @media screen and (max-width: $sm) {
+        width: calc(var(--g) - 20px);
+        height: calc(var(--g) - 20px);
+    }
 }
 
 .orange-globe {
@@ -101,7 +107,7 @@ $hero-g-max: 600px;
     font-family: $serif;
     font-size-adjust: none;
     font-style: italic;
-    font-size: calc(var(--g) * 0.055);
+    font-size: max(14px, calc(var(--g) * 0.055)); // never under 14px
     line-height: 1.1;
     letter-spacing: -0.01em;
     color: $paper;

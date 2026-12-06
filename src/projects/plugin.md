@@ -5,7 +5,7 @@ published: true
 date: '2020-06-05'
 description: >-
   Lead the project, research and design for an Adobe XD plugin that brings Adobe’s design system to its design tool.
-timePeriod: November 2019 - Present
+timePeriod: 2019–2021
 cardTitle: Spectrum for XD
 cardLine: "Adobe's design system, inside XD"
 thumbnail: '/img/Spectrum-xd-plugin_hero-article-167@2x.png'

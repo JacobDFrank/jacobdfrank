@@ -940,7 +940,7 @@
     text-transform:  uppercase;
     font-size:       14px;
     line-height:     1.1;
-    color:           $color-primary;
+    color:           $color-paper;
     rotate:          -2deg;
     transform-origin: left center;
     margin-bottom:   8px;
@@ -949,6 +949,14 @@
 // ── Case study top-of-page navigation options ─────────────────────────────────
 // All variants share a common base (.cs-hn) then specialise.
 // Sits above the h1 in #cs-page-header; margin-bottom creates breathing room.
+
+.cs-hn__crumb-short { display: none; }
+
+// Phones: "Projects" instead of "Jacob's projects".
+@media screen and (max-width: $sm) {
+    .cs-hn__crumb-long { display: none; }
+    .cs-hn__crumb-short { display: inline; }
+}
 
 // Shared: strip the global link animation from all nav elements
 .cs-hn,
