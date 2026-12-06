@@ -48,3 +48,28 @@
     }
 }
 
+
+// "Throw me" gives a little shake every 4s while the orange sits in its spot,
+// to invite a grab. Runs after the pop-in; rotate is free once that's done.
+html.stickers-js .grab-orange__body--idle .orange-sticker--throw.sticker--in {
+    animation:
+        sticker-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) backwards,
+        throw-me-shake 4s ease-in-out 4s infinite;
+}
+
+html.stickers-js .grab-orange__body--grow.grab-orange__body--idle .orange-sticker--throw.sticker--in {
+    animation-delay: calc(var(--delay, 0s) - 0.6s), 4s !important;
+}
+
+@keyframes throw-me-shake {
+    0%, 16%, 100% { rotate: var(--tilt, -6deg); }
+    3%  { rotate: calc(var(--tilt, -6deg) - 9deg); }
+    6%  { rotate: calc(var(--tilt, -6deg) + 8deg); }
+    9%  { rotate: calc(var(--tilt, -6deg) - 6deg); }
+    12% { rotate: calc(var(--tilt, -6deg) + 4deg); }
+    14% { rotate: calc(var(--tilt, -6deg) - 1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.stickers-js .grab-orange__body--idle .orange-sticker--throw.sticker--in { animation: none; }
+}

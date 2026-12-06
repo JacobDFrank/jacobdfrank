@@ -288,6 +288,7 @@ const GrabbableOrange = ({
   className = '',
   flyerClassName = '',
   spin = false,
+  pulse = true,
   regrowDelay = 4000,
   children,
   ...rest
@@ -405,9 +406,11 @@ const GrabbableOrange = ({
               'grab-orange__body',
               gen > 0 ? 'grab-orange__body--grow' : '',
               pressed ? 'grab-orange__body--pressed' : '',
+              // Sitting in its spot, ready to grab: stickers may nudge.
+              canGrab && ready && !pressed ? 'grab-orange__body--idle' : '',
             ].filter(Boolean).join(' ')}
           >
-            {canGrab && ready && (
+            {pulse && canGrab && ready && (
               // Game-style "pick me up" glow behind the orange in its spot.
               <span className="grab-orange__pulse" aria-hidden="true">
                 <span className="grab-orange__pulse-ring" />

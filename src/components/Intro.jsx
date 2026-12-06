@@ -68,7 +68,7 @@ const Intro = () => {
     <section className="hero">
       <div className="hero__stage">
         {/* Stickers live inside the orange's box so they hug it at any size. */}
-        <GrabbableOrange className="hero__globe" flyerClassName="hero__globe--flying">
+        <GrabbableOrange className="hero__globe" flyerClassName="hero__globe--flying" pulse={false}>
           <OrangeStickers />
         </GrabbableOrange>
 

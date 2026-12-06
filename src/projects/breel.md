@@ -1,7 +1,7 @@
 ---
 URLpath: '/b-Reel'
 title: 'B-Reel NYC Internship'
-published: true
+published: false
 date: '2017-09-09'
 description: 'Spent summer 2017 at B-Reel NYC, Designing, Coding, and Learning'
 tags: 'Internship / Creative Tech'

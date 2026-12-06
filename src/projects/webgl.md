@@ -1,7 +1,7 @@
 ---
 URLpath: '/WebGL'
 title: 'Experiments with WebGL'
-published: true
+published: false
 date: '2017-12-10'
 description: 'To learn javascript for the first time I played around with Three.js for a summer.'
 tags: 'WebGL / Personal'

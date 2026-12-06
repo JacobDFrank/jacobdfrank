@@ -1,7 +1,7 @@
 ---
 URLpath: /missle
 title: Emergency system redesign
-published: true
+published: false
 date: '2018-02-01'
 description: Created a prototype for an alert system following the Hawaii false alarm incident.
 tags: School / Design

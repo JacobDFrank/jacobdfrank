@@ -872,15 +872,19 @@
     animation:        flyout-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     transform-origin: top left;
 
+    // Same type as the breadcrumbs, in white.
     &__heading {
         margin-top: 2px;
-        font-family: $meta;
-        font-size: 13px;
-        font-weight: 600;
+        font-family: $serif;
+        font-size-adjust: none;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 15px;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+        -webkit-text-stroke: 0.35px currentColor;
         line-height: 1;
-        color: $color-primary;
+        color: #fff;
         pointer-events: none;
     }
 
