@@ -1,0 +1,100 @@
+// GrabbableOrange — pick up, fling, regrow (src/components/GrabbableOrange.jsx).
+
+$grab-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+.grab-orange {
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+// The orange (and its stickers) in its spot.
+.grab-orange__body {
+    position: absolute;
+    inset: 0;
+    transition: scale 0.25s $grab-spring;
+
+    &--pressed { scale: 0.94; }
+
+    // A new orange grows back: 0 → a little too big → settled.
+    &--grow { animation: grab-orange-grow 1.1s $grab-spring both; }
+
+    // Regrown stickers pop on sooner than on first load.
+    &--grow .sticker--in { animation-delay: calc(var(--delay, 0s) - 0.6s) !important; }
+}
+
+@keyframes grab-orange-grow {
+    0%   { scale: 0;    rotate: -12deg; }
+    60%  { scale: 1.08; rotate: 3deg; }
+    100% { scale: 1;    rotate: 0deg; }
+}
+
+// Circular grab area over the visible sphere, above the stickers.
+.grab-orange__hit {
+    position: absolute;
+    inset: 8.5%;
+    z-index: 5;
+    border-radius: 50%;
+    touch-action: auto;
+}
+
+// A thrown orange: fixed to the viewport, moved by transform from JS.
+.grab-orange--flying {
+    position: fixed !important;
+    left: 0;
+    top: 0;
+    z-index: 200; // above the footer (50), below the About lightbox (300)
+    margin: 0 !important;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    touch-action: none;
+    pointer-events: none;
+
+    // Only the sphere is grabbable, not the empty corners of its box.
+    .grab-orange__art {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .grab-orange__snap {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 8.5%;
+        border-radius: 50%;
+        pointer-events: auto;
+    }
+
+    .grab-orange__decor {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    // Stickers ride along as they are: no pop-in, no hover.
+    .sticker {
+        animation: none !important;
+        scale: 1 !important;
+        pointer-events: none;
+    }
+}
+
+// Cursors without the custom juice cursor (it handles its own; see
+// _juice-cursor.scss).
+body.orange-native-pointer:not(.has-juice-cursor),
+body.orange-native-pointer:not(.has-juice-cursor) * { cursor: grab !important; }
+
+body.orange-native-grabbing:not(.has-juice-cursor),
+body.orange-native-grabbing:not(.has-juice-cursor) * { cursor: grabbing !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .grab-orange__body--grow { animation: none; }
+}

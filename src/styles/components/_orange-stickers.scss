@@ -1,0 +1,50 @@
+// Stickers stuck onto the orange (OrangeStickers.jsx), on the homepage hero
+// and the project header. Positions are % of the orange's box and sizes are
+// em; the box's font-size is 4% of its width, so they scale with the orange.
+.orange-sticker.sticker {
+    position: absolute;
+    z-index: 3;
+    font-size: 1em;
+
+    // Warped as if stuck onto the sphere: each one turns away from the
+    // viewer toward the edge of the orange it sits on. (Motion uses the
+    // individual scale/rotate properties, so `transform` is free for this.)
+    &.orange-sticker--oval {
+        left: 10%; top: 26%; padding: 0.65em 1.25em;
+        transform: perspective(36em) rotateY(-28deg) rotateX(16deg) skewY(-3deg);
+    }
+    &.orange-sticker--star {
+        right: 20%; top: 10%; --size: 5.2em;
+        transform: perspective(30em) rotateY(22deg) rotateX(32deg);
+    }
+    &.orange-sticker--circle {
+        right: 4%; top: 46%; --size: 6.4em;
+        transform: perspective(30em) rotateY(36deg) rotateX(-6deg);
+
+        // Stuck on a still orange, so the ring text holds still too.
+        .sticker__ring { animation: none; }
+    }
+
+    // Curved-surface shading on the round labels: light from the upper left,
+    // like the orange.
+    // Smaller blue "Throw me" label on the lower left, curving away below.
+    &.orange-sticker--throw {
+        left: 20%; top: 58%; padding: 0.6em 1.15em;
+        font-size: 0.78em;
+        transform: perspective(30em) rotateY(-22deg) rotateX(-20deg);
+    }
+
+    &.orange-sticker--oval::before,
+    &.orange-sticker--throw::before,
+    &.orange-sticker--circle::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(120% 120% at 25% 20%, rgba(255, 255, 255, 0.22), transparent 45%, rgba(0, 0, 0, 0.16) 100%);
+        mix-blend-mode: soft-light;
+    }
+}
+

@@ -803,7 +803,9 @@
     justify-content: space-between;
     gap:             12px;
     margin-bottom:   40px;
-    overflow:        hidden; // enables ellipsis on breadcrumb
+    // Visible so the small orange and the menu aren't clipped; the
+    // breadcrumb clips (and ellipsizes) itself.
+    overflow:        visible;
 
     // Nested .cs-hn already has margin-bottom:40px — suppress it here.
     .cs-hn {
@@ -819,82 +821,102 @@
     flex-shrink: 0;
 
     // Left-side icon trigger (no circle/pill visuals)
+    // Menu trigger: small cream round sticker with the menu icon.
     .cs-hn--pill--plain-trigger {
-        width: auto;
-        height: auto;
+        width: 36px;
+        height: 36px;
         padding: 0;
-        border-radius: 0;
-        background: transparent;
+        border-radius: 50%;
+        background: $sticker-cream;
         border: 0 !important;
-        color: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(0, 0, 0, 0.3);
+        color: $color-background;
+        rotate: -6deg;
+        transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-        &:hover {
-            background: transparent;
-            color: #fff;
+        &:hover,
+        &[aria-expanded='true'] {
+            background: $sticker-cream;
+            color: $color-background;
+            scale: 1.08;
+            rotate: 4deg;
         }
     }
 }
 
-// iOS-style dropdown: blurred glass panel, rounded, row-per-project.
+// Projects menu, styled like the footer: page blue with a gold rule, and
+// each link an oval sticker (Sticker.jsx) in the site's four colours.
 .cs-projects-flyout {
-    min-width:  220px;
-    max-height: 320px;
-    overflow-y: auto;
-    // Slightly darker than the page blue for contrast
-    background: rgba(9, 25, 150, 0.93);
-    backdrop-filter:         blur(20px) saturate(1.6);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    border:        1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    overflow:      hidden;
-    z-index:       200;
-    box-shadow:
-        0 8px 40px rgba(0, 0, 0, 0.55),
-        0 2px 8px  rgba(0, 0, 0, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            16px;
+    width:          min(340px, calc(100vw - 48px));
+    // Anchored under the menu button (.cs-projects-menu is relative).
+    position:       absolute;
+    top:            calc(100% + 12px);
+    left:           -8px;
+    max-height:     min(520px, 70vh);
+    overflow-y:     auto;
+    overflow-x:     hidden;
+    padding:        20px 22px 24px;
+    box-sizing:     border-box;
+    background:     rgba($color-background, 0.94);
+    backdrop-filter:         blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border:         2px solid $color-primary;
+    border-radius:  18px;
+    z-index:        200;
+    box-shadow:     0 14px 40px rgba(0, 0, 0, 0.45);
 
-    // Spring entrance — matches iOS contextual menus
     animation:        flyout-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    transform-origin: top right;
+    transform-origin: top left;
 
     &__heading {
-        padding: 12px 18px 10px;
-        font-family: $mono;
+        margin-top: 2px;
+        font-family: $meta;
         font-size: 13px;
-        line-height: 1.4;
-        letter-spacing: 0.02em;
-        color: rgba(255, 255, 255, 0.35);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1;
+        color: $color-primary;
         pointer-events: none;
     }
 
-    &__item {
-        display:     block;
-        padding:     13px 18px;
-        font-family: $mono;
-        font-size:   13px;
-        letter-spacing: 0.02em;
-        line-height: 1.4;
-        color:       rgba(255, 255, 255, 0.75);
-        // Override global link border + fill animation
-        border-bottom:   1px solid rgba(255, 255, 255, 0.06) !important;
-        background-image: none !important;
-        background-size:  0 !important;
-        transition:       background-color 0.12s ease, color 0.12s ease;
+    // Footer sticker look; rounded-pill shape so long project names can
+    // wrap without squashing into a flat oval.
+    &__item.sticker {
+        font-size: 13px;
+        line-height: 1.15;
+        padding: 0.8em 1.3em;
+        max-width: 100%;
+        white-space: normal;
+        text-align: left;
+        border-radius: 1.4em;
 
-        &:last-child {
-            border-bottom: none !important;
-        }
+        &::after { border-radius: 1.1em; }
+    }
+}
 
-        &:hover {
-            background-color:  rgba(255, 255, 255, 0.09) !important;
-            background-image:  none !important;
-            background-size:   0 !important;
-            color:             #fff;
-        }
+// Small spinning orange at the right of the case study header row.
+.cs-header-orange {
+    flex-shrink: 0;
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: -14px 0;
+    font-size: calc(64px * 0.04); // sizes the orange's stickers
+    border: none !important;
+    background-image: none !important;
+    transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover { scale: 1.08; }
+
+    @media screen and (max-width: $sm) {
+        width: 52px;
+        height: 52px;
+        font-size: calc(52px * 0.04);
     }
 }
 
@@ -911,12 +933,17 @@
 
 // Eyebrow above the case study title — shows the project time period.
 .cs-page-eyebrow {
-    font-family:     $mono;
-    font-size:       11px;
-    letter-spacing:  0.10em;
+    font-family:     $meta;
+    font-style:      normal;
+    font-weight:     600;
+    letter-spacing:  0.08em;
     text-transform:  uppercase;
-    color:           rgba($color-primary, 0.55);
-    margin-bottom:   10px;
+    font-size:       14px;
+    line-height:     1.1;
+    color:           $color-primary;
+    rotate:          -2deg;
+    transform-origin: left center;
+    margin-bottom:   8px;
 }
 
 // ── Case study top-of-page navigation options ─────────────────────────────────
@@ -1000,10 +1027,17 @@
         flex:      1 1 0;    // grow to fill space, shrink when crowded
         min-width: 0;        // allows flex item to shrink below content size
         overflow:  hidden;   // needed for ellipsis to work on children
-        gap: 6px;
-        font-family: $mono;
-        font-size: clamp(11px, 1.8vw, 16px);
-        letter-spacing: 0.02em;
+        gap: 8px;
+        font-family: $serif;
+        font-size-adjust: none;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        // Instrument Serif has a single weight; a hairline stroke in the text
+        // colour thickens it a nudge.
+        -webkit-text-stroke: 0.35px currentColor;
         align-items: center;
         flex-wrap: nowrap;
         white-space: nowrap;
@@ -1022,7 +1056,7 @@
         }
 
         .cs-hn__crumb-current {
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.5);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1120,6 +1154,7 @@
 
     &__label {
         font-family: $display;
+        font-size-adjust: none;
         font-size: 22px;
         font-weight: 400;
         line-height: 1.3;
@@ -1128,38 +1163,79 @@
 
 // ── Color block section headers ───────────────────────────────────────────────
 // Rounded card on the blue page with a slightly darker blue bg.
-// Gold text on darker-blue bg: $color-primary (#d89f01) on #062090 = ~4.8:1 — AA ✓
+// Gold text on the page blue.
 
 .cs-section-header {
-    background-color: mix(#000, $color-background, 15%);  // ~#061e9d, slightly darker
-    border-radius: 24px;
-    padding: 48px 16px;
-    margin: 80px 0 56px;
+    // Sticker treatment: the title is a big green oval produce label with a
+    // white die-cut edge; the "Part N" eyebrow is a small round label stuck
+    // over its corner.
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 96px 0 64px;
     text-align: center;
 
     &__eyebrow {
-        font-family: $mono;
-        font-size: 14px;
-        font-style: italic;
-        letter-spacing: 0.05em;
-        color: $color-primary;
-        opacity: 0.8;
-        margin-bottom: 12px;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        margin-bottom: -26px;
+        margin-right: min(46%, 300px);
+        border-radius: 50%;
+        background: $sticker-yellow;
+        color: $color-background;
+        box-shadow: 0 0 0 4px #fff, 0 6px 16px rgba(0, 0, 30, 0.35);
+        font-family: $sticker;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        rotate: -12deg;
     }
 
     &__title {
-        font-family: $display;
-        font-size: 48px;
-        font-weight: 400;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-        color: $color-primary;
+        position: relative;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 1.15em 1.6em;
+        border-radius: 50%;
+        background: $sticker-green;
+        color: #fff;
+        box-shadow: 0 0 0 6px #fff, 0 10px 28px rgba(0, 0, 30, 0.35);
+        font-family: $sticker;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1;
+        text-transform: uppercase;
+        rotate: -3deg;
         margin: 0;
 
+        // Thin inner keyline, like a printed fruit label.
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+
         @media screen and (max-width: $small-width) {
-            font-size: 32px;
+            font-size: 24px;
+            padding: 1.1em 1.2em;
         }
     }
+
+    // Alternate colours so Part 2 doesn't look identical to Part 1.
+    & ~ & .cs-section-header__title { background: $sticker-red; rotate: 2deg; }
+    & ~ & .cs-section-header__eyebrow { background: $sticker-cream; rotate: 10deg; margin-right: 0; margin-left: min(46%, 300px); }
 }
 
 // ── Stats grid ────────────────────────────────────────────────────────────────
@@ -1177,24 +1253,25 @@
 
     &__item {
         flex: 1 1 calc(50% - 12px);
-        // Base: 10% darker than the original rgb(9 41 186) → rgb(8 37 167)
-        background-color: rgb(8 37 167 / 80%);
+        // Base: a little darker than the page blue
+        background-color: rgba(mix(#000, $color-background, 8%), 0.8);
         border-radius: 24px;
         padding: 32px;
         box-shadow:
-            rgb(9 41 186 / 70%) 0px 0.602187px 0.602187px -1.25px inset,
-            rgba(9, 41, 186, 0.86) 0px 2.28853px 2.28853px -2.5px inset,
-            rgba(9, 41, 186, 0.94) 0px 10px 10px -3.75px inset;
+            rgba($color-background, 0.7) 0px 0.602187px 0.602187px -1.25px inset,
+            rgba($color-background, 0.86) 0px 2.28853px 2.28853px -2.5px inset,
+            rgba($color-background, 0.94) 0px 10px 10px -3.75px inset;
 
         &--blue {
             // Extra prominence for the headline stat
-            background-color: rgb(8 37 167 / 95%);
+            background-color: rgba(mix(#000, $color-background, 8%), 0.95);
         }
     }
 
     &__number {
         display: block;
         font-family: $display;
+        font-size-adjust: none;
         font-size: 44px;
         font-weight: 400;
         line-height: 1;
@@ -1304,32 +1381,17 @@
     // __item uses line-height:1 + padding:14px 0 + font-size:13px = 41px content,
     // plus __inner's 1px top/bottom border = 43px total pill height.
     // __home is set to exactly 43×43 (border-box) so width always equals height.
-    &__home {
+    // Home: a yellow starburst sticker with the house icon in the middle
+    // (Sticker shape="star" in CaseStudyNav.jsx).
+    &__home.sticker {
         flex-shrink: 0;
-        width: 43px;
-        height: 43px;
-        padding: 0;
-        border-radius: 9999px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba($color-background, 0.1);
-        box-shadow: 0 4px 24px rgba($color-background, 0.1);
-        color: rgba(9, 41, 186, 0.75);
-        transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        --size: 54px;
+        font-size: 16px;
+        margin: -6px 2px -6px -4px;
+        color: $color-background;
 
-        svg { display: block; }
-
-        &:hover {
-            color: $color-background;
-            background-color: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 4px 24px rgba($color-background, 0.16);
-        }
+        svg.sticker__shape { overflow: visible; }
+        .sticker__content svg { display: block; width: 18px; height: 18px; }
     }
 
     // The visible pill — prev arrow, scrollable items, projects link
@@ -1364,7 +1426,7 @@
         padding: 0;
         border-radius: 8px;
         // Same color as inactive items (AA contrast on white)
-        color: rgba(9, 41, 186, 0.75);
+        color: rgba($color-background, 0.75);
         transition: color 0.2s ease, background-color 0.2s ease;
 
         &:hover:not(:disabled) {
@@ -1469,7 +1531,7 @@
         font-size: 13px;
         line-height: 1; // locks item height to exactly 13px so pill height = 43px
         // rgba(9,41,186,0.75) on white ≈ 5.1:1 — WCAG AA ✓
-        color: rgba(9, 41, 186, 0.75);
+        color: rgba($color-background, 0.75);
         padding: 14px 0;
         text-decoration: none;
         flex-shrink: 0;
@@ -1500,6 +1562,7 @@
 .markdown-body {
     h1 {
         font-family: $display;
+        font-size-adjust: none;
         font-style: normal;
         font-weight: 400;
 
@@ -1516,24 +1579,31 @@
         }
     }
 
-    p {
-        line-height: 180%;
-        font-family: $mono;
+    // Body copy: off-white and larger, so it sits with the poster type.
+    p,
+    li {
+        line-height: 170%;
+        @include body-font;
         font-style: normal;
-        
+        color: $color-paper;
+
         @media screen and (min-width: $xs) {
-            font-size: 18px;
-            margin-bottom: 48px;
+            font-size: 21px;
         }
 
         @media screen and (max-width: $xs) {
-            font-size: 14px;
-            margin-bottom: 36px;       
+            font-size: 17px;
         }
+    }
+
+    p {
+        @media screen and (min-width: $xs) { margin-bottom: 36px; }
+        @media screen and (max-width: $xs) { margin-bottom: 28px; }
     }
 
     h2 {
         font-family: $display;
+        font-size-adjust: none;
         font-style: normal;
         line-height: 1.3;
         font-weight: 400;
@@ -1551,6 +1621,7 @@
 
     h4 {
         font-family: $display;
+        font-size-adjust: none;
         font-weight: 700;
         font-size: 32px;
         line-height: 1.25;
@@ -1593,38 +1664,42 @@
 // and as the final CTA). Matches the visual language of .cs-sticky-nav__home.
 
 .cs-home-btn {
+    // White oval sticker.
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 40px;
-    padding: 0 18px 0 14px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding: 14px 26px 14px 22px;
+    border-radius: 50%;
+    background: $sticker-cream;
+    border: none !important;
     background-image: none !important;
     background-size: 0 !important;
-    color: rgba(255, 255, 255, 0.65);
-    font-family: $mono;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(0, 0, 30, 0.35);
+    color: $color-background;
+    font-family: $sticker;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    rotate: -4deg;
+    transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
     svg { display: block; flex-shrink: 0; }
 
     &:hover {
-        background-color: rgba(255, 255, 255, 0.18) !important;
+        background-color: $sticker-cream !important;
         background-image: none !important;
         background-size: 0 !important;
-        color: #fff;
-        border-color: rgba(255, 255, 255, 0.3) !important;
+        color: $color-background;
+        scale: 1.06;
+        rotate: 1deg;
         cursor: pointer;
     }
 
-    // Icon-only variant (no text, perfect circle)
-    &--icon-only {
-        padding: 0;
-        width: 40px;
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+        &:hover { scale: 1; rotate: -4deg; }
     }
 }
 
@@ -1634,6 +1709,7 @@
 
 .cs-pull-quote {
     font-family: $display;
+    font-size-adjust: none;
     font-size: 24px;
     font-weight: 400;
     line-height: 1.5;
@@ -1725,6 +1801,7 @@
 
     &__heading {
         font-family: $display;
+        font-size-adjust: none;
         font-size: 20px;
         font-weight: 400;
         line-height: 1.3;
@@ -1783,10 +1860,10 @@
     p:has(> img) + p > em,
     p:has(> img:only-child) + p > em {
         display: block;
-        font-family: $mono;
-        font-size: 13px;
+        font-family: $ui;
         font-style: italic;
-        letter-spacing: 0.05em;
+        font-size: 14px;
+        line-height: 1.4;
         color: $color-primary;
         opacity: 0.8;
         text-align: center;
@@ -1798,10 +1875,10 @@
 // Same for .cs-image-row: a caption paragraph right after a row
 .cs-image-row + p > em {
     display: block;
-    font-family: $mono;
-    font-size: 13px;
+    font-family: $ui;
     font-style: italic;
-    letter-spacing: 0.05em;
+    font-size: 14px;
+    line-height: 1.4;
     color: $color-primary;
     opacity: 0.8;
     text-align: center;
@@ -1825,6 +1902,7 @@
     // remark wraps blockquote text in <p>; override the .markdown-body p rules
     p {
         font-family: $display;
+        font-size-adjust: none;
         font-size: 24px;
         font-weight: 400;
         line-height: 1.5;
@@ -1861,11 +1939,13 @@
             position: absolute;
             left: 0;
             top: 27px;
-            font-family: $mono;
-            font-size: 12px;
-            font-weight: 700;
+            font-family: $meta;
+            font-style: normal;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            line-height: 1;
             color: $color-primary;
-            opacity: 0.75;
         }
 
         &:last-child {
@@ -1875,6 +1955,7 @@
         // First <p> in the item = the **Bold heading** line
         > p:first-child {
             font-family: $display;
+            font-size-adjust: none;
             font-size: 20px;
             font-weight: 400;
             line-height: 1.3;
@@ -1884,10 +1965,10 @@
 
         // Subsequent <p> elements = body text
         > p:not(:first-child) {
-            font-family: $mono;
-            font-size: 15px;
+            @include body-font;
+            font-size: 18px;
             line-height: 1.65;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba($color-paper, 0.8);
             margin-bottom: 0 !important;
         }
     }

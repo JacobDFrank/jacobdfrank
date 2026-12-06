@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
-import OrangeGlobe from './OrangeGlobe';
+import GrabbableOrange from './GrabbableOrange';
+import OrangeStickers from './OrangeStickers';
+import { splitAbout } from './AboutLightbox';
 
 const HOMEPAGE_QUERY = graphql`
   query HomePageQuery {
@@ -21,33 +23,39 @@ const HOMEPAGE_QUERY = graphql`
   }
 `;
 
+/**
+ * Homepage hero, Swiss-poster style: a big still orange (grab it and fling it) with a huge
+ * JACOB FRANK headline (the CMS `intro` field) overlapping its lower edge, a
+ * fruit stickers stuck around the orange, then
+ * the intro copy from the CMS.
+ */
 const Intro = () => {
   const data = useStaticQuery(HOMEPAGE_QUERY);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     let cancelled = false;
-
     (async () => {
       const { gsap } = await import('gsap');
       const SplittingMod = await import('splitting');
       if (cancelled) return;
-
       const Splitting = SplittingMod.default || SplittingMod;
-      const results = Splitting({ target: '.about--intro', by: 'chars' });
-      if (!results || !results[0]) return;
 
-      gsap.from(results[0].chars, {
-        y: 22,
-        opacity: 0,
-        stagger: 0.032,
-        duration: 0.65,
-        ease: 'power3.out',
-        delay: 0.1,
-        clearProps: 'transform,opacity',
-      });
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.from('.hero__globe', { scale: 0.7, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0);
+
+      const word = Splitting({ target: '.hero__word', by: 'chars' });
+      if (word && word[0]) {
+        tl.from(word[0].chars, {
+          yPercent: 110,
+          duration: 0.9,
+          stagger: 0.045,
+          clearProps: 'transform',
+        }, 0.25);
+      }
+      tl.from('.hero__sub', { y: 16, opacity: 0, duration: 0.8, clearProps: 'all' }, 0.8);
     })();
 
     return () => { cancelled = true; };
@@ -57,13 +65,21 @@ const Intro = () => {
   if (!node) return null;
 
   return (
-    <section className="intro-section">
-      {/* Orange sits behind the text as a decorative background element */}
-      <OrangeGlobe />
-      <div className="about--intro">{node.frontmatter.intro}</div>
+    <section className="hero">
+      <div className="hero__stage">
+        {/* Stickers live inside the orange's box so they hug it at any size. */}
+        <GrabbableOrange className="hero__globe" flyerClassName="hero__globe--flying">
+          <OrangeStickers />
+        </GrabbableOrange>
+
+        <h1 className="hero__word">{node.frontmatter.intro}</h1>
+        <p className="hero__sub">Senior product designer at Adobe</p>
+      </div>
+
       <code
-        className="about--text mono"
-        dangerouslySetInnerHTML={{ __html: node.frontmatter.about1 }}
+        className="about--text mono hero__about"
+        // First paragraph only; the rest lives in the footer's About lightbox.
+        dangerouslySetInnerHTML={{ __html: splitAbout(node.frontmatter.about1).first }}
       />
     </section>
   );

@@ -1,12 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
-import ReactDOM from 'react-dom';
 import Layout from './Layout';
 import SEO from './Seo';
 import CaseStudyNav from './CaseStudyNav';
 import StatsCountUp from './StatsCountUp';
-import OrangeGlobe from './OrangeGlobe';
 import OrangeEffects from './OrangeEffects';
-import { OrangeProvider } from '../contexts/OrangeContext';
+import GrabbableOrange from './GrabbableOrange';
+import OrangeStickers from './OrangeStickers';
+import Sticker from './Sticker';
+
+// Menu sticker colours, cycled (the site's four).
+const MENU_COLORS = ['white', 'yellow', 'green', 'red'];
+const MENU_TILTS = [-4, 3, -2, 4, -3];
 import { graphql } from 'gatsby';
 
 const ArrowLeft = () => (
@@ -21,35 +25,6 @@ const MenuIcon = () => (
   </svg>
 );
 
-/**
- * OrangePortal — renders the small case-study orange into document.body.
- *
- * Uses a portal to escape Gatsby's page-entrance container which applies
- * filter:blur() — a non-none filter creates a new fixed-positioning containing
- * block, trapping any position:fixed descendants inside it. The portal renders
- * directly under <body> so OrangeEffects can position it relative to the
- * true viewport.
- */
-const OrangePortal = () => {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
-  if (!mounted) return null;
-
-  return ReactDOM.createPortal(
-    <div style={{
-      position: 'fixed',
-      top:      '-300px',
-      left:     '-300px',
-      width:    '107px',
-      height:   '107px',
-      zIndex:   9999,
-    }}>
-      <OrangeGlobe cs />
-    </div>,
-    document.body
-  );
-};
-
 const ProjectLayout = ({ data, location }) => {
   const { markdownRemark, allMarkdownRemark } = data;
   const { title, description, timePeriod, URLpath } = markdownRemark.frontmatter;
@@ -58,21 +33,9 @@ const ProjectLayout = ({ data, location }) => {
   const otherProjects = allProjects.filter(p => p.URLpath !== URLpath);
 
   const [menuOpen, setMenuOpen]     = useState(false);
-  const [flyoutStyle, setFlyoutStyle] = useState({});
   const menuRef = useRef(null);
-  const btnRef  = useRef(null);
 
-  const handleToggle = () => {
-    if (!menuOpen && btnRef.current) {
-      const r        = btnRef.current.getBoundingClientRect();
-      setFlyoutStyle({
-        position: 'fixed',
-        left:   `${Math.max(8, r.left - 24)}px`,
-        top:    `${r.bottom + 8}px`,
-      });
-    }
-    setMenuOpen(v => !v);
-  };
+  const handleToggle = () => setMenuOpen(v => !v);
 
   // Close flyout on outside click
   useEffect(() => {
@@ -87,9 +50,8 @@ const ProjectLayout = ({ data, location }) => {
   }, [menuOpen]);
 
   return (
-    <OrangeProvider>
-      <OrangeEffects variant="small" />
-      <OrangePortal />
+    <>
+      <OrangeEffects />
 
       <Layout location={location}>
         <div className="casestudy-container">
@@ -101,7 +63,6 @@ const ProjectLayout = ({ data, location }) => {
                 {otherProjects.length > 0 && (
                   <div className="cs-projects-menu" ref={menuRef}>
                     <button
-                      ref={btnRef}
                       className="cs-hn cs-hn--pill cs-hn--pill--icon-only cs-hn--pill--plain-trigger"
                       onClick={handleToggle}
                       aria-expanded={menuOpen}
@@ -117,27 +78,36 @@ const ProjectLayout = ({ data, location }) => {
                         className="cs-projects-flyout"
                         role="listbox"
                         aria-label="Other projects"
-                        style={flyoutStyle}
                       >
-                        <a
+                        {/* Styled like the footer: oval sticker links. */}
+                        <Sticker
+                          as="a"
                           href="/"
+                          shape="oval"
+                          color="white"
+                          tilt={-3}
                           className="cs-projects-flyout__item"
                           role="option"
                         >
                           Home
-                        </a>
-                        <div className="cs-projects-flyout__heading cs-hn__crumb-current">
+                        </Sticker>
+                        <div className="cs-projects-flyout__heading">
                           Other projects
                         </div>
-                        {otherProjects.map(p => (
-                          <a
+                        {otherProjects.map((p, i) => (
+                          <Sticker
+                            as="a"
                             key={p.URLpath}
                             href={`/projects${p.URLpath}`}
+                            shape="oval"
+                            color={MENU_COLORS[(i + 1) % MENU_COLORS.length]}
+                            tilt={MENU_TILTS[i % MENU_TILTS.length]}
+                            delay={0.03 * (i + 1)}
                             className="cs-projects-flyout__item"
                             role="option"
                           >
                             {p.title}
-                          </a>
+                          </Sticker>
                         ))}
                       </div>
                     )}
@@ -149,6 +119,12 @@ const ProjectLayout = ({ data, location }) => {
                   <span className="cs-hn__sep" aria-hidden="true">/</span>
                   <span className="cs-hn__crumb-current">{title}</span>
                 </nav>
+
+                {/* Small still orange, across from the breadcrumbs. Click: home.
+                    Drag: pick it up and fling it. */}
+                <GrabbableOrange as="a" href="/" className="cs-header-orange" aria-label="Jacob Frank — home">
+                  <OrangeStickers />
+                </GrabbableOrange>
               </div>
 
               {/* Eyebrow: time period above the title */}
@@ -169,7 +145,7 @@ const ProjectLayout = ({ data, location }) => {
           </a>
         </div>
       </Layout>
-    </OrangeProvider>
+    </>
   );
 };
 

@@ -1,5 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useStaticQuery, graphql, Link } from 'gatsby';
+import Sticker from './Sticker';
+
+// Year-sticker colours, cycled across the grid.
+const STICKER_COLORS = ['yellow', 'red', 'white', 'green'];
 
 const POST_ARCHIVE_QUERY = graphql`
   query ArchiveQuery {
@@ -18,6 +22,7 @@ const POST_ARCHIVE_QUERY = graphql`
             cardTitle
             cardLine
             thumbnail
+            pinLast
           }
         }
       }
@@ -33,20 +38,6 @@ const Archive = () => {
     if (typeof window === 'undefined') return;
     const section = sectionRef.current;
     if (!section) return;
-
-    // ── Mouse tracking: update --mouse-x/y on each card for the spotlight glow ──
-    const onMouseMove = (e) => {
-      const cards = section.querySelectorAll('.project');
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty('--mouse-x', `${x}%`);
-        card.style.setProperty('--mouse-y', `${y}%`);
-      });
-    };
-
-    section.addEventListener('mousemove', onMouseMove, { passive: true });
 
     // ── Land on "Past projects" when arriving via /#projects ──────────────────
     // Case-study breadcrumbs link here with a full page load. Gatsby would
@@ -99,41 +90,57 @@ const Archive = () => {
     return () => {
       cancelled = true;
       clearTimeout(hashTimer);
-      section.removeEventListener('mousemove', onMouseMove);
       batchTriggers.forEach((t) => t.kill());
     };
   }, []);
 
-  const { allMarkdownRemark } = data;
+  // Newest first, except projects flagged `pinLast` (e.g. Design resources),
+  // which always sit at the end of the grid. Array.sort is stable.
+  const projects = [...data.allMarkdownRemark.edges].sort(
+    (a, b) => Number(!!a.node.frontmatter.pinLast) - Number(!!b.node.frontmatter.pinLast)
+  );
 
   return (
-    // Image cards: rounded thumbnail + short title + one line of text.
-    <section className="projects grid projects--image-cards" id="projects" ref={sectionRef}>
-      <h2 className="projectListing--title">Past projects</h2>
-      {allMarkdownRemark.edges.map((project) => {
-        const { title, URLpath, cardTitle, cardLine, thumbnail } = project.node.frontmatter;
+    // Poster-style grid: each project is just its image, with a numbered
+    // title and a year sticker overlapping it and one line of text below.
+    <section className="projects grid projects--poster" id="projects" ref={sectionRef}>
+      <h2 className="projectListing--title">A few past projects</h2>
+      {projects.map((project, i) => {
+        const { title, URLpath, cardTitle, cardLine, thumbnail, date } = project.node.frontmatter;
+        const year = date ? String(date).slice(0, 4) : null;
+        const name = cardTitle || title;
         return (
-          <div
-            className="grid__col grid__col--1-of-3 grid__col--m-1-of-2"
-            key={URLpath}
-          >
-            <div className="project">
-              <Link to={`/projects${URLpath}`}>
-                <div className="project-card__thumb">
-                  {thumbnail ? (
-                    <img src={thumbnail} alt="" loading="lazy" />
-                  ) : (
-                    <span className="project-card__thumb-fallback" aria-hidden="true">
-                      {(cardTitle || title).charAt(0)}
-                    </span>
-                  )}
-                </div>
-                <h3 className="projectListing--project-title">{cardTitle || title}</h3>
-                {cardLine && (
-                  <span className="project-card__line">{cardLine}</span>
+          <div className="grid__col" key={URLpath}>
+            <Link to={`/projects${URLpath}`} className="project">
+              <div className="project-card__media">
+                {thumbnail ? (
+                  <img src={thumbnail} alt="" loading="lazy" />
+                ) : (
+                  <span className="project-card__thumb-fallback" aria-hidden="true">
+                    {name.charAt(0)}
+                  </span>
                 )}
-              </Link>
-            </div>
+                <h3 className="project-card__title">
+                  <span className="project-card__num" aria-hidden="true">{i + 1}.</span>
+                  {name}
+                </h3>
+                {year && (
+                  <Sticker
+                    shape="circle"
+                    color={STICKER_COLORS[i % STICKER_COLORS.length]}
+                    tilt={i % 2 ? 9 : -9}
+                    delay={0.15 + i * 0.06}
+                    className="project-card__year"
+                    aria-label={`From ${year}`}
+                  >
+                    {year}
+                  </Sticker>
+                )}
+              </div>
+              {cardLine && (
+                <span className="project-card__line">{cardLine}</span>
+              )}
+            </Link>
           </div>
         );
       })}

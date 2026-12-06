@@ -3,25 +3,20 @@ import Layout from '../components/Layout';
 import SEO from '../components/Seo';
 import Archive from '../components/Archive';
 import Intro from '../components/Intro';
-import MoreAboutMe from '../components/MoreAboutMe';
-import { OrangeProvider } from '../contexts/OrangeContext';
 import OrangeEffects from '../components/OrangeEffects';
 
 /**
- * Homepage
- *
- * OrangeProvider shares a ref to the orange globe element so OrangeEffects
- * can read its screen position for the drift + ripple behaviours.
+ * Homepage. The orange is the spinning globe in the hero (OrangeGlobe);
+ * OrangeEffects only adds the zest particles on fast mouse moves.
  */
 const IndexPage = () => (
-  <OrangeProvider>
+  <>
     <OrangeEffects />
     <Layout>
       <Intro />
       <Archive />
-      <MoreAboutMe />
     </Layout>
-  </OrangeProvider>
+  </>
 );
 
 export default IndexPage;

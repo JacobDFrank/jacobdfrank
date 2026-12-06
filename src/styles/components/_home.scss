@@ -59,7 +59,7 @@ main.page-entrance > * {
 @media (prefers-reduced-motion: reduce) {
 
     main.page-entrance > *,
-    .footer--container {
+    .site-footer {
         animation: none;
         opacity: 1;
         filter: none;
@@ -85,7 +85,6 @@ a {
 }
 
 // ── Structural / nav links: no decoration, colour shift on hover ──────────────
-// .footer--links a is intentionally omitted — it uses the global fill animation.
 .cs-sticky-nav a {
     background-image: none !important;
     background-size: 0 !important;
@@ -101,15 +100,21 @@ a {
 }
 
 .about {
+    // The two homepage about sections: body copy role.
     &--text {
-        color: $color-primary;
+        @include body-font;
+        color: $color-paper;
         font-style: normal;
-        font-weight: normal;
-        font-size: 2.25rem;
-        line-height: 200%;
+        font-weight: 400;
+        font-size: 2.75rem;
+        line-height: 160%;
+
+        // Links stay gold so they read as links against the off-white copy.
+        a { color: $color-primary; }
     }
     &--intro {
         font-family: $display;
+        font-size-adjust: none;
         font-style: normal;
         font-weight: 400;
         // Viewport-responsive scale: 48px floor → grows with viewport → 130px cap.
@@ -132,6 +137,7 @@ a {
     // utility class in the JSX to get the right face.
     &--project-title {
         font-family: $display;
+        font-size-adjust: none;
         font-weight: 500;
         font-size: 3.5rem;
         line-height: 1.2;
@@ -147,11 +153,13 @@ a {
     }
     &--title {
         font-family: $display;
+        font-size-adjust: none;
         font-weight: 400;
         font-size: 5.5rem;
         line-height: 1.1;
         letter-spacing: -0.01em;
-        padding-bottom: 4rem;
+        // 12px; the grid's row-gap adds the rest of the space above the cards.
+        padding-bottom: 1.5rem;
     }
 }
 
@@ -235,18 +243,17 @@ header {
         background-size: 0 !important;
     }
 
-    // Show the glow on all cards while the mouse is anywhere in the grid
-    &:hover .project::after {
-        opacity: 1;
-    }
-
     &.grid {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr);
-        align-items: stretch;
+        column-gap: 3.5rem;
+        row-gap: 6rem;
+        align-items: start;
 
         .projectListing--title {
             grid-column: 1 / -1;
+            margin-top: 2rem; // a little breathing room below the about text
+            margin-bottom: -2.5rem; // sit closer to the cards than the grid's row gap
         }
 
         .grid__col {
@@ -261,129 +268,9 @@ header {
 
         @media screen and (max-width: $sm) {
             grid-template-columns: 1fr;
+            row-gap: 5rem;
         }
     }
-}
-
-.project {
-    flex: 1;
-    min-width: 0;
-    margin: 0.5rem;
-    // Padding lives on the inner <Link>/<a> so the full colored tile (including insets) is the
-    // link’s hit target — otherwise elementFromPoint hits .project in the padded area and the
-    // custom cursor never sees an interactive element.
-    padding: 0;
-    background: $color-background-secondary;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-    transition: background-color 0.15s ease-in, transform 0.15s ease;
-
-    // ── Mouse-tracking spotlight glow ─────────────────────────────────────
-    // Radial gradient centered at cursor position (set via JS --mouse-x/y).
-    // Visible when the mouse is anywhere in the .projects grid (see above).
-    &::after {
-        content: ‘’;
-        position: absolute;
-        inset: 0;
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        background: radial-gradient(
-            480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba($color-primary, 0.11),
-            transparent 55%
-        );
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    &:hover {
-        color: $color-background;
-        background: $color-primary;
-        cursor: pointer;
-        transform: translateY(-2px);
-
-        // Full gold card takes over — hide the glow overlay
-        &::after {
-            opacity: 0;
-        }
-    }
-
-    > a {
-        flex: 1 1 auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-self: stretch;
-        min-height: 0;
-        padding: 2rem;
-        box-sizing: border-box;
-        background-size: 0% 0%;
-        text-decoration: none;
-        color: inherit;
-        position: relative;
-        z-index: 1; // sits above the ::after glow layer
-    }
-}
-
-// ── Image-card layout (experimental, toggled from Archive.jsx) ───────────────
-// Small rounded thumbnail + short title + tags; descriptions hidden.
-.projects--image-cards {
-    .project > a {
-        justify-content: flex-start;
-        padding: 1.5rem;
-    }
-
-    .projectListing--project-title {
-        font-size: 3rem;
-        padding-bottom: 1rem;
-    }
-}
-
-.project-card__thumb {
-    aspect-ratio: 16 / 10;
-    margin-bottom: 1.75rem;
-    border-radius: 12px;
-    border: 2px solid rgba($color-primary, 0.35);
-    overflow: hidden;
-    background: rgba($color-primary, 0.06);
-    transition: border-color 0.15s ease;
-
-    img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-    }
-
-    .project:hover & {
-        border-color: rgba($color-background, 0.55);
-    }
-}
-
-.project-card__thumb-fallback {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    font-family: $display;
-    font-size: 8rem;
-    line-height: 1;
-}
-
-.project-card__line {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-family: $sans-serif;
-    font-weight: 600;
-    font-size: 1.75rem;
-    line-height: 1.5;
-    opacity: 0.85;
 }
 
 section.content {
@@ -453,106 +340,6 @@ section.content {
     z-index: -2;
 }
 
-
-// ── Footer: fixed bar pinned to the bottom of the viewport ───────────────────
-// Rendered outside .page-entrance-shell (see Layout.jsx) so no transformed
-// ancestor breaks position: fixed. The orange (z-index 1000) floats over it
-// and doesn't collide with it.
-$footer-height: 56px;
-
-body {
-    // Room so the last bit of page content can scroll clear of the bar.
-    padding-bottom: calc(#{$footer-height} + env(safe-area-inset-bottom, 0px));
-}
-
-.footer {
-    &--container {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 500;
-        height: calc(#{$footer-height} + env(safe-area-inset-bottom, 0px));
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        border-top: 1px solid rgba($color-primary, 0.2);
-        background: rgba($color-background, 0.88);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        animation: page-entrance-blur $page-entrance-duration $page-entrance-ease both;
-        animation-delay: calc(3 * #{$page-entrance-stagger});
-    }
-
-    &--links {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 4rem;
-        width: 100%;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 2rem;
-        box-sizing: border-box;
-        font-size: 2rem;
-
-        @media screen and (max-width: $small-width) {
-            gap: 3rem;
-            padding: 0 $side-padding-small;
-        }
-    }
-
-    &--link {
-        width: fit-content;
-    }
-}
-
-// ── Intro section ─────────────────────────────────────────────────────────────
-// Original single-column layout is preserved. The orange is absolutely
-// positioned inside the section so it lives in the background behind the text,
-// taking up no layout space and not pushing anything around.
-
-.intro-section {
-    position: relative; // establishes the containing block for .orange-globe
-
-    // The orange floats in the upper-right of the section, partially off-edge.
-    // pointer-events: none lets clicks pass straight through to the page.
-    .orange-globe {
-        position: absolute;
-        top:   50%;
-        right: -64px;
-        transform: translateY(-55%);
-        width:  107px;
-        height: 107px;
-        z-index: 0;           // behind the text (which has no z-index / stacks above)
-        pointer-events: none; // don't block clicks on the text
-
-        filter: drop-shadow(0 24px 64px rgba($color-primary, 0.14))
-                drop-shadow(0 4px 16px rgba(0, 0, 0, 0.30));
-
-        @media screen and (max-width: $md) {
-            width:  80px;
-            height: 80px;
-            right:  -48px;
-        }
-
-        @media screen and (max-width: $sm) {
-            display: none;
-        }
-    }
-}
-
-
-// ── Orange globe (case study variant) ────────────────────────────────────────
-// Rendered via portal into body. OrangeEffects moves it to position:fixed at
-// bottom-right after a short delay. Three.js reads clientWidth/Height (140px)
-// before that happens so the canvas is sized correctly from the start.
-.orange-globe-cs {
-    width:  107px;
-    height: 107px;
-    cursor: grab;
-}
 
 // ── Orange effects ────────────────────────────────────────────────────────────
 
@@ -669,16 +456,5 @@ body {
     .modal {
         width: 100%;
         padding: 2em;
-    }
-
-    canvas.tease {
-        -webkit-transform: translate3d(0, -50%, 0) scale(0.8);
-        transform: translate3d(0, -50%, 0) scale(0.8);
-    }
-
-    canvas {
-        width: 100%;
-        -webkit-transform: translate3d(0, -50%, 0) scale(1);
-        transform: translate3d(0, -50%, 0) scale(1);
     }
 }

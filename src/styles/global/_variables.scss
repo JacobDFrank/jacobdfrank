@@ -3,6 +3,14 @@
 /* Color Variables */
 $color-primary: #d89f01;
 $color-primary-bg: $color-primary;
-$color-background: #0929ba;
-$color-background-secondary: color.adjust($color-background, $lightness: -20%);
+$color-background: #250189;
+$color-background-secondary: color.adjust($color-background, $lightness: -9%);
+// Body copy: warm off-white, same as the hero poster type.
+$color-paper: #fff8ec;
+// Sticker palette — the only five sticker colours on the site.
+$sticker-green: #2f8a4c;
+$sticker-red: #dd5c4c;      // soft, "chill" red
+$sticker-yellow: #f2b632;
+$sticker-cream: #fff6e6;
+$sticker-blue: #3b5cff;     // bright blue; reads on the page blue via the white edge
 $color-hover: color.adjust($color-background, $lightness: 10%);

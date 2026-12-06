@@ -2,7 +2,7 @@
 title: Home
 intro: Jacob Frank
 about1: >-
-    I'm a Brooklyn based designer, prototyper, and occasional engineer wokring at <a href="http://adobe.com/">Adobe</a>. I take
+    I'm a Brooklyn based designer, prototyper, and occasional engineer working at <a href="http://adobe.com/">Adobe</a>. I take
     bike rides down hills, walk up big ones, and eat a lot of oranges.
 
     <br><br>

@@ -8,6 +8,7 @@ tags: Design, Resources, Tools
 timePeriod: Updating every few months
 cardTitle: Design resources
 cardLine: "Books, tools and links I recommend"
+pinLast: true
 ---
 #### Apologies as most of these do not have links.
 

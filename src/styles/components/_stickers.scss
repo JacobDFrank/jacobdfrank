@@ -1,0 +1,194 @@
+// ── Stickers (Sticker.jsx) ───────────────────────────────────────────────────
+// Fruit-label stickers: flat colour, white die-cut edge, soft shadow, tilt.
+// Motion uses the individual `scale` / `rotate` properties so the pop-in
+// animation and the hover "peel" don't fight over `transform`.
+
+// Five colours only (see _variables.scss); keep the site consistent.
+$sticker-palette: (
+    "green":  ($sticker-green, #ffffff),
+    "red":    ($sticker-red, #ffffff),
+    "yellow": ($sticker-yellow, $color-background),
+    "white":  ($sticker-cream, $color-background),
+    "blue":   ($sticker-blue, #ffffff),
+);
+
+$sticker-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$sticker-shadow: 0 0.35em 0.9em rgba(0, 0, 30, 0.35);
+
+.sticker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    rotate: var(--tilt, -6deg);
+    color: var(--sticker-fg);
+    font-family: $sticker;
+    font-size-adjust: none;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    // Neutralise the global link underline / fill animation.
+    border-bottom: none !important;
+    background-image: none !important;
+    transition: scale 0.3s $sticker-spring, rotate 0.3s $sticker-spring;
+    -webkit-tap-highlight-color: transparent;
+
+    @each $name, $pair in $sticker-palette {
+        &--#{$name} {
+            --sticker-bg: #{nth($pair, 1)};
+            --sticker-fg: #{nth($pair, 2)};
+        }
+    }
+
+    // Button stickers (e.g. the footer's About) lose UA button chrome.
+    @at-root button#{&} {
+        border: 0;
+        cursor: pointer;
+        font-family: $sticker;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+    }
+
+    // Interactive stickers peel up a little on hover / focus.
+    @at-root a#{&}:hover,
+    a#{&}:focus-visible,
+    button#{&}:hover,
+    button#{&}:focus-visible {
+        scale: 1.08;
+        rotate: calc(var(--tilt, -6deg) + 5deg);
+    }
+
+    @at-root a#{&}:focus-visible,
+    button#{&}:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 6px;
+    }
+}
+
+// Oval produce label, with a thin inner keyline like a printed fruit sticker.
+.sticker--oval {
+    padding: 0.75em 1.5em;
+    border-radius: 50%;
+    background: var(--sticker-bg);
+    box-shadow: 0 0 0 0.22em #fff, $sticker-shadow;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0.28em;
+        border-radius: 50%;
+        border: 0.08em solid currentColor;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+}
+
+// Round label; ring text orbits the edge.
+.sticker--circle {
+    width: var(--size, 7.5em);
+    height: var(--size, 7.5em);
+    border-radius: 50%;
+    background: var(--sticker-bg);
+    box-shadow: 0 0 0 0.22em #fff, $sticker-shadow;
+    white-space: normal;
+
+    .sticker__ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        animation: sticker-spin 22s linear infinite;
+
+        text {
+            fill: currentColor;
+            font-family: $sticker;
+            font-weight: 700;
+            font-size: 9.5px;
+            letter-spacing: 1.6px;
+        }
+    }
+}
+
+// Starburst; the white edge is a thick stroke on a copy of the polygon.
+.sticker--star {
+    width: var(--size, 6.5em);
+    height: var(--size, 6.5em);
+
+    .sticker__shape {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 0.3em 0.6em rgba(0, 0, 30, 0.35));
+    }
+
+    .sticker__edge {
+        fill: #fff;
+        stroke: #fff;
+        stroke-width: 7;
+        stroke-linejoin: round;
+    }
+
+    .sticker__fill {
+        fill: var(--sticker-bg);
+    }
+}
+
+@keyframes sticker-spin {
+    to { transform: rotate(360deg); }
+}
+
+// Pop-in when scrolled into view. html.stickers-js is added by
+// useStickerReveal once its IntersectionObserver is running, so stickers stay
+// visible if JS never runs. `backwards` fill only holds the start frame
+// before the delay; afterwards the element's own scale/rotate (and hover)
+// take over.
+@keyframes sticker-pop {
+    from {
+        scale: 0;
+        rotate: calc(var(--tilt, -6deg) - 28deg);
+    }
+    to {
+        scale: 1;
+        rotate: var(--tilt, -6deg);
+    }
+}
+
+html.stickers-js .sticker:not(.sticker--in) {
+    scale: 0;
+}
+
+html.stickers-js .sticker--in {
+    animation: sticker-pop 0.6s $sticker-spring var(--delay, 0s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker,
+    html.stickers-js .sticker:not(.sticker--in) {
+        scale: 1;
+        transition: none;
+    }
+
+    html.stickers-js .sticker--in { animation: none; }
+    .sticker--circle .sticker__ring { animation: none; }
+
+    a.sticker:hover,
+    a.sticker:focus-visible,
+    button.sticker:hover,
+    button.sticker:focus-visible {
+        scale: 1;
+        rotate: var(--tilt, -6deg);
+    }
+}

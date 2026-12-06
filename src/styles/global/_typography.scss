@@ -1,11 +1,42 @@
-$sans-serif: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-$mono: 'Space Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier;
-// Display: large hero name only.
-$display: 'Instrument Serif', 'Georgia', serif;
+// ── Type roles ───────────────────────────────────────────────────────────────
+// Everything is Instrument Serif except the stickers (Instrument Sans, its
+// companion sans). The role names stay so each use says what it is:
+//   $display headings, card titles, the homepage name.
+//   $serif   the italic line under the name.
+//   $body    paragraphs (see the body-font mixin).
+//   $meta    numbers, card lines, dates, breadcrumbs.
+//   $ui      everything else (nav, buttons, labels, captions).
+//   $sticker sticker labels — Instrument Sans.
+$serif: 'Instrument Serif', 'Georgia', serif;
+$display: $serif;
+$body: $serif;
+$meta: $serif;
+$ui: $serif;
+$sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+$sticker: $sans;
+$heavy: $sans;
+
+// Paragraph copy: open the spacing a little (Instrument Serif is drawn tight
+// for headlines).
+@mixin body-font {
+	font-family: $body;
+	font-weight: 400;
+	letter-spacing: 0.025em;
+}
+
+// Legacy names: older rules said $mono / $sans-serif for UI text.
+$mono: $ui;
+$sans-serif: $ui;
 
 
 html {
 	font-size: 8px;
+	// Instrument Serif has a small x-height. Small text (body, UI, metadata)
+	// is scaled to a 0.5 x-height so sizes tuned for a sans still read well;
+	// display type opts out (font-size-adjust: none) and keeps its sizes.
+	font-size-adjust: 0.5;
+	// It has one weight: render bold requests as regular, not faux bold.
+	font-synthesis-weight: none;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -51,19 +82,19 @@ p {
 	margin: 0;
 }
 
-// Headings: Instrument Serif throughout.
-// Large headings (h1, h2) stay at 400 — they're display-sized and the thin
-// weight reads elegantly at scale. Smaller headings (h3–h6) use synthesised
-// heavier weights so they hold their own next to body copy.
+// Headings use the heading role ($display). Large headings (h1, h2) stay
+// lighter; smaller ones (h3–h6) are heavier so they hold up next to body copy.
 h1,
 h2 {
 	font-family: $display;
+	font-size-adjust: none;
 	font-weight: 400;
 	font-style: normal;
 }
 
 h3 {
 	font-family: $display;
+	font-size-adjust: none;
 	font-weight: 600;   // synthesised — mid-size display
 	font-style: normal;
 }
@@ -72,6 +103,7 @@ h4,
 h5,
 h6 {
 	font-family: $display;
+	font-size-adjust: none;
 	font-weight: 700;   // synthesised bold — heavier at smaller sizes
 	font-style: normal;
 }

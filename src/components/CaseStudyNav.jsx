@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
+import Sticker from './Sticker';
 
 const HomeIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -117,7 +118,10 @@ const CaseStudyNav = () => {
   const scrollToId = (id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+    // Land the section just below the fixed top bar + this sticky nav.
+    const nav = document.querySelector('.cs-sticky-nav');
+    const offset = nav ? nav.getBoundingClientRect().top + nav.offsetHeight + 16 : 0;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
   };
 
   const handlePrev = () => {
@@ -145,10 +149,10 @@ const CaseStudyNav = () => {
     >
       <div className="cs-sticky-nav__row">
 
-        {/* Home icon — circular pill outside and to the left of the section strip */}
-        <a href="/" className="cs-sticky-nav__home" aria-label="Go to home">
+        {/* Home — starburst sticker to the left of the section strip */}
+        <Sticker as="a" href="/" shape="star" color="yellow" tilt={-8} className="cs-sticky-nav__home" aria-label="Go to home">
           <HomeIcon />
-        </a>
+        </Sticker>
 
         {/* Section pill */}
         <div className="cs-sticky-nav__inner">

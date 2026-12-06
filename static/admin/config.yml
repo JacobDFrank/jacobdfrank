@@ -34,5 +34,6 @@ collections:
       - { label: 'Card Title (image cards)', hint: 'Short title for the homepage image-card layout', name: 'cardTitle', widget: 'string', required: false}
       - { label: 'Card Line (image cards)', hint: 'One short line shown under the card title', name: 'cardLine', widget: 'string', required: false, pattern: ['^.{1,34}$', 'Keep it to one line: 34 characters max']}
       - { label: 'Card Thumbnail (image cards)', hint: 'Path to an image in /static, e.g. /img/foo.png', name: 'thumbnail', widget: 'string', required: false}
+      - { label: 'Pin to end of homepage grid', name: 'pinLast', widget: 'boolean', required: false}
       - { label: 'Time Period', hint: 'Ex: Summer 2017 or Annually, Completed Each Fall', name: 'timePeriod', widget: 'string', pattern: ['^.{1,32}$', 'Must have no more than 32 characters']}
       - { label: 'Project Case Study', hint: 'Write about it, you can do it in markdown', name: 'body', widget: 'markdown'}

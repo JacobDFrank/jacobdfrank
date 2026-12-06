@@ -15,6 +15,9 @@ thumbnail: '/ccProjects/hero%20image.png'
 
 <div class="cs-nav-anchor" id="overview" data-label="Overview"></div>
 
+![Projects view across Creative Cloud apps](/ccProjects/hero%20image.png)
+
+
 #### Overview
 
 Projects is Adobe's solution for sharing a group of assets across the Creative Cloud ecosystem. They can hold folders and any file type with permissions and sharing settings for teams and enterprises.
@@ -22,8 +25,6 @@ Projects is Adobe's solution for sharing a group of assets across the Creative C
 I led design for the second half of the multi-year rollout, bringing Projects into flagship desktop and web apps (Photoshop, Illustrator, InDesign), as well as Adobe Home and Firefly. Alongside that, I designed enterprise features that let organizations with hundreds of projects manage workspaces, profiles, and creation permissions at scale.
 
 Post-launch, **Projects had expanded to 10 apps**, and **MAU grew 27% to 376K**, with 82% of users on paid plans.
-
-![Projects view across Creative Cloud apps](/ccProjects/hero%20image.png)
 
 <div class="cs-section-header" id="project-1">
   <div class="cs-section-header__eyebrow">Part 1</div>

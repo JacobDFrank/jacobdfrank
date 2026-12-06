@@ -1,271 +1,210 @@
 /**
- * OrangeGlobe
+ * OrangeGlobe — the 3-D orange (Three.js + /orange.glb).
  *
- * Renders a real-time 3-D orange using Three.js (dynamically imported).
- * Model file: static/orange.glb
+ *   spin      true: turns slowly on a tilted axis (project page header).
+ *             false: holds a still pose (homepage — the stickers are "stuck"
+ *             onto the visible face, so it mustn't turn).
+ *   onReady   called once the model has rendered.
+ *   ref       exposes snapshot(): a 2-D canvas copy of the current frame,
+ *             used by GrabbableOrange to fling the orange without opening
+ *             another WebGL context.
  *
- * Props:
- *   cs  (bool) — case-study variant; uses .orange-globe-cs class instead of
- *                .orange-globe, so the element starts at 140×140 px with no
- *                absolute positioning (the portal wrapper handles placement).
- *
- * Behaviour:
- *   - Constant slow auto-rotation (stops when isSettledRef is true)
- *   - Drag on the orange to spin it manually with inertia
- *   - OrangeEffects takes over the element's position for drift physics
+ * Three.js and the model load once per page and are shared by every orange
+ * (regrown oranges appear instantly). Sized by its container, capped at 2x
+ * DPR. Renders only while on screen and the tab is visible; renders on
+ * demand when not spinning. prefers-reduced-motion: no spin.
  */
 
-import React, { useEffect, useRef } from 'react'
-import { useOrangeMode } from '../contexts/OrangeContext'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
-const OrangeGlobe = ({ cs = false }) => {
-  const mountRef = useRef(null)
-  const { orangeRef, isSettledRef } = useOrangeMode()
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mount = mountRef.current
-    if (!mount) return
-
-    // Share the mount element so OrangeEffects can read/manipulate its position.
-    orangeRef.current = mount
-
-    let cleanup = null
-
-    Promise.all([
+// ── Shared assets ────────────────────────────────────────────────────────────
+let assetsPromise = null;
+const loadAssets = () => {
+  if (assetsPromise) return assetsPromise;
+  assetsPromise = (async () => {
+    const [THREE, { GLTFLoader }, { DRACOLoader }] = await Promise.all([
       import('three'),
       import('three/examples/jsm/loaders/GLTFLoader.js'),
       import('three/examples/jsm/loaders/DRACOLoader.js'),
-    ]).then(([THREE, { GLTFLoader }, { DRACOLoader }]) => {
-      if (!mountRef.current) return
+    ]);
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
 
-      // ── Renderer ────────────────────────────────────────────────────────────
-      const W = mount.clientWidth
-      const H = mount.clientHeight
+    let model;
+    try {
+      const gltf = await loader.loadAsync('/orange.glb');
+      model = gltf.scene;
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const scale = 2.0 / Math.max(size.x, size.y, size.z); // radius ≈ 1
+      model.scale.setScalar(scale);
+      model.position.copy(center.multiplyScalar(-scale));
+      model.traverse((child) => {
+        if (!child.isMesh) return;
+        (Array.isArray(child.material) ? child.material : [child.material]).forEach((mat) => {
+          if (!mat) return;
+          mat.color.set(0xffffff);
+          mat.transparent = false;
+          mat.opacity = 1;
+          mat.alphaTest = 0;
+          mat.depthWrite = true;
+          mat.side = THREE.FrontSide;
+          if ('transmission' in mat) mat.transmission = 0;
+          if ('thickness' in mat) mat.thickness = 0;
+          mat.needsUpdate = true;
+        });
+      });
+    } catch (e) {
+      model = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 48, 48),
+        new THREE.MeshStandardMaterial({ color: '#ff8c42', roughness: 0.8 })
+      );
+    }
+    draco.dispose();
+    return { THREE, model };
+  })();
+  return assetsPromise;
+};
 
-      const scene = new THREE.Scene()
-      const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 100)
-      camera.position.z = 3.3
+// Still pose for the homepage: stem up and slightly toward the viewer.
+const STILL_Y = 0.9;
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-      renderer.setSize(W, H)
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-      renderer.outputColorSpace = THREE.SRGBColorSpace
-      renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 1.1
-      mount.appendChild(renderer.domElement)
+const OrangeGlobe = forwardRef(({ spin = false, onReady }, ref) => {
+  const mountRef = useRef(null);
+  const apiRef = useRef({ snapshot: () => null });
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
-      // ── Lighting ─────────────────────────────────────────────────────────────
-      scene.add(new THREE.AmbientLight(0xfff0e0, 1.4))
+  useImperativeHandle(ref, () => ({ snapshot: () => apiRef.current.snapshot() }), []);
 
-      const key = new THREE.DirectionalLight(0xfff8e8, 2.8)
-      key.position.set(2.5, 3, 2.0)
-      scene.add(key)
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    let cleanup = null;
+    let cancelled = false;
 
-      const fill = new THREE.DirectionalLight(0xffe0a0, 0.7)
-      fill.position.set(-2, 0.5, 1.5)
-      scene.add(fill)
+    (async () => {
+      const { THREE, model } = await loadAssets();
+      const mount = mountRef.current;
+      if (cancelled || !mount) return;
 
-      const rim = new THREE.DirectionalLight(0x3355dd, 0.6)
-      rim.position.set(-1.5, -1, -3)
-      scene.add(rim)
+      const W = mount.clientWidth || 1;
+      const H = mount.clientHeight || 1;
 
-      // ── Model ────────────────────────────────────────────────────────────────
-      const group = new THREE.Group()
-      scene.add(group)
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+      camera.position.z = 4.5;
 
-      const dracoLoader = new DRACOLoader()
-      dracoLoader.setDecoderPath(
-        'https://www.gstatic.com/draco/versioned/decoders/1.5.6/'
-      )
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(W, H);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.28; // a touch brighter
+      mount.appendChild(renderer.domElement);
 
-      const loader = new GLTFLoader()
-      loader.setDRACOLoader(dracoLoader)
+      scene.add(new THREE.AmbientLight(0xfff0e0, 1.4));
+      const key = new THREE.DirectionalLight(0xfff8e8, 2.8);
+      key.position.set(2.5, 3, 2.0);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffe0a0, 0.7);
+      fill.position.set(-2, 0.5, 1.5);
+      scene.add(fill);
+      const rim = new THREE.DirectionalLight(0x3355dd, 0.6);
+      rim.position.set(-1.5, -1, -3);
+      scene.add(rim);
 
-      loader.load(
-        '/orange.glb',
-        (gltf) => {
-          const model = gltf.scene
-          const box = new THREE.Box3().setFromObject(model)
-          const size = box.getSize(new THREE.Vector3())
-          const center = box.getCenter(new THREE.Vector3())
-          const scale = 2.0 / Math.max(size.x, size.y, size.z)
-          model.scale.setScalar(scale)
-          model.position.copy(center.multiplyScalar(-scale))
+      const axis = new THREE.Group();
+      axis.rotation.set(0.28, 0, -0.2);
+      scene.add(axis);
+      const globe = new THREE.Group();
+      globe.rotation.y = STILL_Y;
+      globe.add(model.clone(true));
+      axis.add(globe);
 
-          model.traverse((child) => {
-            if (!child.isMesh) return
-            child.castShadow = child.receiveShadow = false
-            ;(Array.isArray(child.material)
-              ? child.material
-              : [child.material]
-            ).forEach((mat) => {
-              if (!mat) return
-              mat.color.set(0xffffff)
-              // Force fully opaque — disable every transparency path:
-              // opacity, alpha test, glTF transmission (KHR_materials_transmission),
-              // and physical-glass thickness used by MeshPhysicalMaterial.
-              mat.transparent = false
-              mat.opacity = 1
-              mat.alphaTest = 0
-              mat.depthWrite = true
-              mat.side = THREE.FrontSide
-              if ('transmission' in mat) mat.transmission = 0
-              if ('thickness' in mat) mat.thickness = 0
-              mat.needsUpdate = true
-            })
-          })
+      const render = () => renderer.render(scene, camera);
 
-          group.add(model)
-        },
-        undefined,
-        (err) => {
-          console.warn(
-            'OrangeGlobe: /orange.glb not found — using fallback sphere.',
-            err.message
-          )
-          group.add(
-            new THREE.Mesh(
-              new THREE.SphereGeometry(1, 64, 64),
-              new THREE.MeshStandardMaterial({
-                color: '#ff8c42',
-                roughness: 0.8,
-              })
-            )
-          )
-        }
-      )
+      apiRef.current.snapshot = () => {
+        // Copy right after a render, before the browser clears the buffer.
+        render();
+        const src = renderer.domElement;
+        const c = document.createElement('canvas');
+        c.width = src.width;
+        c.height = src.height;
+        c.getContext('2d').drawImage(src, 0, 0);
+        return c;
+      };
 
-      // ── Rotation state ────────────────────────────────────────────────────────
-      let autoY = 0
-      let isDragging = false
-      let prevMX = 0,
-        prevMY = 0
-      let spinVX = 0,
-        spinVY = 0
-      let extraX = 0,
-        extraY = 0
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldSpin = spin && !reduceMotion;
+      let animating = false;
+      let rafId = 0;
+      let last = performance.now();
 
-      // ── Drag to spin ─────────────────────────────────────────────────────────
-      const onDown = (e) => {
-        isDragging = true
-        prevMX = e.clientX
-        prevMY = e.clientY
-        spinVX = 0
-        spinVY = 0
-        mount.style.cursor = 'grabbing'
-      }
-      const onMoveDrag = (e) => {
-        if (!isDragging) return
-        spinVX = (e.clientX - prevMX) * 0.007
-        spinVY = (e.clientY - prevMY) * 0.007
-        extraX += spinVX
-        extraY += spinVY
-        prevMX = e.clientX
-        prevMY = e.clientY
-      }
-      const onUp = () => {
-        isDragging = false
-        mount.style.cursor = 'pointer'
-      }
+      const frame = (now) => {
+        rafId = requestAnimationFrame(frame);
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+        globe.rotation.y += dt * 0.45;
+        render();
+      };
+      const start = () => {
+        if (!shouldSpin || animating || document.hidden) return;
+        animating = true;
+        last = performance.now();
+        rafId = requestAnimationFrame(frame);
+      };
+      const stop = () => {
+        animating = false;
+        cancelAnimationFrame(rafId);
+      };
+      let onScreen = true;
+      const sync = () => (onScreen && !document.hidden ? start() : stop());
+      const io = new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        sync();
+      });
+      io.observe(mount);
+      document.addEventListener('visibilitychange', sync);
 
-      mount.addEventListener('mousedown', onDown)
-      window.addEventListener('mousemove', onMoveDrag)
-      window.addEventListener('mouseup', onUp)
+      const ro = new ResizeObserver(() => {
+        const w = mount.clientWidth;
+        const h = mount.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        if (!animating) render();
+      });
+      ro.observe(mount);
 
-      // ── Touch drag ───────────────────────────────────────────────────────────
-      let prevTX = 0,
-        prevTY = 0
-      const onTouchStart = (e) => {
-        isDragging = true
-        prevTX = e.touches[0].clientX
-        prevTY = e.touches[0].clientY
-        spinVX = 0
-        spinVY = 0
-      }
-      const onTouchMove = (e) => {
-        if (!isDragging || !e.touches[0]) return
-        spinVX = (e.touches[0].clientX - prevTX) * 0.007
-        spinVY = (e.touches[0].clientY - prevTY) * 0.007
-        extraX += spinVX
-        extraY += spinVY
-        prevTX = e.touches[0].clientX
-        prevTY = e.touches[0].clientY
-      }
-      const onTouchEnd = () => {
-        isDragging = false
-      }
+      render();
+      start();
+      if (onReadyRef.current) onReadyRef.current();
 
-      mount.addEventListener('touchstart', onTouchStart, { passive: true })
-      mount.addEventListener('touchmove', onTouchMove, { passive: true })
-      mount.addEventListener('touchend', onTouchEnd)
-
-      // ── Render loop ──────────────────────────────────────────────────────────
-      let animId
-      const animate = () => {
-        animId = requestAnimationFrame(animate)
-
-        const settled = isSettledRef?.current && !isDragging
-
-        if (!isDragging) {
-          // Stop auto-rotation when resting on the floor; let any spin coast to a stop.
-          if (!settled) autoY += 0.0028
-          // Faster spin decay when settled so it comes to rest cleanly.
-          const decay = settled ? 0.82 : 0.9
-          spinVX *= decay
-          spinVY *= decay
-          extraX += spinVX
-          extraY += spinVY
-        }
-
-        group.rotation.y = autoY + extraX
-        group.rotation.x = extraY
-
-        renderer.render(scene, camera)
-      }
-      animate()
-
-      // ── Resize ───────────────────────────────────────────────────────────────
-      const onResize = () => {
-        const w = mount.clientWidth
-        const h = mount.clientHeight
-        if (!w || !h) return
-        camera.aspect = w / h
-        camera.updateProjectionMatrix()
-        renderer.setSize(w, h)
-      }
-      window.addEventListener('resize', onResize)
-
-      // ── Cleanup ──────────────────────────────────────────────────────────────
       cleanup = () => {
-        cancelAnimationFrame(animId)
-        window.removeEventListener('resize', onResize)
-        window.removeEventListener('mousemove', onMoveDrag)
-        window.removeEventListener('mouseup', onUp)
-        mount.removeEventListener('mousedown', onDown)
-        mount.removeEventListener('touchstart', onTouchStart)
-        mount.removeEventListener('touchmove', onTouchMove)
-        mount.removeEventListener('touchend', onTouchEnd)
-        dracoLoader.dispose()
-        renderer.dispose()
-        if (mount.contains(renderer.domElement))
-          mount.removeChild(renderer.domElement)
-      }
-    })
+        stop();
+        io.disconnect();
+        ro.disconnect();
+        document.removeEventListener('visibilitychange', sync);
+        apiRef.current.snapshot = () => null;
+        renderer.dispose();
+        renderer.forceContextLoss();
+        if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
+      };
+    })();
 
     return () => {
-      if (cleanup) cleanup()
-    }
-  }, [])
+      cancelled = true;
+      if (cleanup) cleanup();
+    };
+  }, [spin]);
 
-  return (
-    <div
-      ref={mountRef}
-      className={cs ? 'orange-globe-cs' : 'orange-globe'}
-      aria-hidden="true"
-      style={{ cursor: 'pointer' }}
-    />
-  )
-}
+  return <div ref={mountRef} className="orange-globe" aria-hidden="true" />;
+});
 
-export default OrangeGlobe
+OrangeGlobe.displayName = 'OrangeGlobe';
+
+export default OrangeGlobe;

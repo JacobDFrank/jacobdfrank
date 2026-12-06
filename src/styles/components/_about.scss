@@ -1,0 +1,174 @@
+// ── About takeover (AboutLightbox.jsx) ───────────────────────────────────────
+// Full-page frosted takeover: the page blurs behind a deep blue layer; the
+// copy sits on a near-solid panel (readable) with a glassy lit top edge.
+
+html.about-open {
+    overflow: hidden; // lock page scroll while open
+}
+
+.about-lightbox {
+    position: fixed;
+    z-index: 300;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background:
+        radial-gradient(60% 50% at 18% 12%, rgba(255, 255, 255, 0.1), transparent 70%),
+        radial-gradient(50% 45% at 85% 90%, rgba($sticker-blue, 0.3), transparent 70%),
+        rgba($color-background, 0.72);
+    backdrop-filter: blur(28px) saturate(1.8) brightness(1.05);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8) brightness(1.05);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+    &--open { opacity: 1; }
+}
+
+.about-lightbox__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    align-items: start;
+    width: min(920px, 100%);
+    margin: auto;
+    padding: 56px 56px 48px;
+    box-sizing: border-box;
+    border-radius: 32px;
+    // Mostly solid so the copy reads easily; a little glass sheen on top.
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%),
+        rgba($color-background-secondary, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),   // lit top edge
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+        inset 0 0 40px rgba(255, 255, 255, 0.06),
+        0 30px 80px rgba(10, 0, 40, 0.45);
+    color: $color-paper;
+    translate: 0 16px;
+    scale: 0.98;
+    transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), scale 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .about-lightbox--open & {
+        translate: 0 0;
+        scale: 1;
+    }
+
+    @media screen and (max-width: 760px) {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    @media screen and (max-width: $sm) {
+        padding: 48px 24px 32px;
+        border-radius: 24px;
+    }
+}
+
+// The photo: an instant print, taped on at a tilt.
+.about-lightbox__photo {
+    position: relative;
+    margin: 8px 0 0;
+    padding: 10px 10px 34px;
+    background: #fbf8f2;
+    border-radius: 3px;
+    box-shadow: 0 14px 34px rgba(0, 0, 30, 0.45);
+    rotate: -4deg;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 529 / 720;
+        object-fit: cover;
+        border-radius: 1px !important;
+        margin: 0 !important;
+    }
+
+    // Tape
+    &::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 84px;
+        height: 26px;
+        translate: -50% 0;
+        rotate: 3deg;
+        background: rgba($sticker-yellow, 0.75);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    @media screen and (max-width: 760px) {
+        width: min(200px, 60%);
+        margin: 4px auto 0;
+    }
+}
+
+.about-lightbox__title {
+    margin: 0 0 24px;
+    font-family: $display;
+    font-size-adjust: none;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    color: $color-primary;
+
+    @media screen and (max-width: $sm) { font-size: 34px; }
+}
+
+.about-lightbox__text {
+    margin: 0 0 20px;
+    @include body-font;
+    font-size: 20px;
+    line-height: 1.7;
+    // A touch more open than the body font's own spacing, for a calmer read.
+    letter-spacing: 0.04em;
+    color: $color-paper;
+
+    &:last-child { margin-bottom: 0; }
+
+    a {
+        color: $color-primary;
+        border-bottom-color: $color-primary;
+    }
+
+    @media screen and (max-width: $sm) { font-size: 18px; }
+}
+
+// Close: a small cream round sticker.
+.about-lightbox__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $sticker-cream;
+    color: $color-background;
+    box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    rotate: -6deg;
+    transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover,
+    &:focus-visible { scale: 1.08; rotate: 6deg; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-lightbox,
+    .about-lightbox__panel,
+    .about-lightbox__close { transition: none; }
+    .about-lightbox__panel { translate: none; scale: none; }
+}

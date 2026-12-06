@@ -1,0 +1,122 @@
+// ── Homepage hero: Swiss poster (Intro.jsx) ──────────────────────────────────
+// Big centred orange, a huge heavy JACOB FRANK overlapping its lower edge,
+// italic serif line below, stickers stuck around the orange.
+// Poster type is off-white, like the reference poster.
+
+$paper: #fff8ec;
+
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hero {
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+// ── One size unit for the whole hero ─────────────────────────────────────────
+// --g is the orange's box size. Everything above the fold is a fixed ratio of
+// it, so the poster never changes proportion — it just scales:
+//   orange box      1     × g
+//   name            0.155 × g  (fits the viewport width at the floor)
+//   italic line     0.055 × g
+//   sticker text    0.04  × g  (12px at the 300px floor — never smaller)
+// g shrinks with viewport height so the first row of Past projects stays in
+// view, and with width so the name never overflows; it stops at 300px.
+$hero-g-min: 300px;
+$hero-g-max: 600px;
+
+.hero__stage {
+    --g: clamp(
+        #{$hero-g-min},
+        min(calc((100svh - 440px) * 0.98), calc((100vw - 32px) / 1.15)),
+        #{$hero-g-max}
+    );
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: calc(var(--g) * 0.04);
+    margin-top: -16px; // pull the orange up a little
+    color: $paper;
+    // Sticker base size (stickers inside use 1em).
+    font-size: calc(var(--g) * 0.04);
+}
+
+.hero__globe {
+    position: relative;
+    z-index: 1;
+    // Always square and never squeezed by its container, so the canvas
+    // never crops the orange.
+    flex: 0 0 auto;
+    width: var(--g);
+    height: var(--g);
+    will-change: transform, opacity;
+}
+
+.orange-globe {
+    width: 100%;
+    height: 100%;
+
+    canvas { display: block; }
+}
+
+// JACOB FRANK — sits across the lower part of the orange, poster-style.
+.hero__word {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+    width: auto !important;
+    overflow: hidden;              // letters slide up from behind this edge
+    margin-top: calc(var(--g) * -0.3);
+    padding: 0.04em 0.02em 0.08em; // room for the J's tail inside the clip
+    font-family: $display;
+    font-size-adjust: none;
+    font-weight: 400;
+    font-size: calc(var(--g) * 0.235);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    color: $paper;
+    white-space: nowrap;
+    pointer-events: none;
+
+    .char { display: inline-block; }
+}
+
+.hero__sub {
+    position: relative;
+    z-index: 2;
+    margin: calc(var(--g) * 0.012) 0 0;
+    width: auto !important;
+    font-family: $serif;
+    font-size-adjust: none;
+    font-style: italic;
+    font-size: calc(var(--g) * 0.055);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: $paper;
+    text-align: center;
+}
+
+.hero__about {
+    display: block;
+    max-width: 900px;
+    text-align: center;
+    margin: 3.5rem auto 0;
+    padding: 0 2rem;
+
+    @media screen and (max-width: $small-width) {
+        margin-top: 3.5rem;
+        padding: 0 $side-padding-small;
+    }
+}

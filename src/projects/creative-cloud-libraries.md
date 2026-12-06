@@ -15,6 +15,9 @@ thumbnail: '/libraries/Move%20to%20library%20dialog.png'
 
 <div class="cs-nav-anchor" id="overview" data-label="Overview"></div>
 
+<img src="/libraries/Move%20to%20library%20dialog.png" alt="Move to library dialog showing full library list in Firefly" />
+
+
 #### Overview
 
 Creative Cloud Libraries is the connective tissue of the Adobe ecosystem. It's how designers store brand colors, type styles, logos, and creative assets in one place and access them across every Adobe app — Photoshop, Illustrator, InDesign, Adobe Express, and more. With 2 million users, 200,000+ libraries, and an average of 6 libraries per user, it's a high-stakes surface for a lot of real creative work.
@@ -42,8 +45,6 @@ The integration surfaces at the moment a user decides they want an image. Hoveri
 </div>
 
 From there, a dialog lets users choose an existing library or create a new one — with the option to set a default so repeat saves require no decisions at all. The full picker shows the user's complete library ecosystem: personal, shared, and team libraries, each labeled with its visibility level so users can confidently choose where an asset lands.
-
-<img src="/libraries/Move%20to%20library%20dialog.png" alt="Move to library dialog showing full library list in Firefly" />
 
 <div class="cs-nav-anchor" id="firefly-community" data-label="FF libraries feedback"></div>
 

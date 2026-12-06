@@ -1,0 +1,84 @@
+// ── Fixed footer with oval sticker links (Footer.jsx) ────────────────────────
+// Rendered outside .page-entrance-shell so position: fixed isn't broken by the
+// entrance animation's transform.
+
+$footer-height: 60px;
+// Five stickers don't fit one row on narrow phones at 12px text, so the
+// footer wraps to two rows there.
+$footer-height-2row: 92px;
+$footer-wrap-at: 460px;
+// Room between the last content and the footer when scrolled to the end.
+$footer-clearance: 72px;
+
+body {
+    padding-bottom: $footer-height + $footer-clearance;
+
+    @media screen and (max-width: $footer-wrap-at) {
+        padding-bottom: $footer-height-2row + $footer-clearance;
+    }
+}
+
+.site-footer {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: $footer-height;
+
+    @media screen and (max-width: $footer-wrap-at) {
+        height: $footer-height-2row;
+    }
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: content-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // Same blue as the page with a gold squiggle along the top; slightly
+    // see-through so content scrolling under it stays visible.
+    background: rgba($color-background, 0.86);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+
+    // The squiggle: a repeating wave drawn in gold, sitting on the top edge.
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -5px;
+        height: 10px;
+        pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0.5 12 5 T24 5' fill='none' stroke='%23d89f01' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 24px 10px;
+    }
+}
+
+.site-footer__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.25rem;
+    padding: 0 2rem;
+
+    @media screen and (max-width: $sm) {
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    @media screen and (max-width: $footer-wrap-at) {
+        flex-wrap: wrap;
+        row-gap: 14px;
+        column-gap: 12px;
+    }
+}
+
+.site-footer__link.sticker {
+    // px, not rem: rem drops to 6.5px on small screens, which would take the
+    // sticker text under 12px.
+    font-size: 12px;
+    padding: 0.6em 1.25em;
+
+    @media screen and (max-width: $sm) {
+        padding: 0.6em 0.85em;
+    }
+}

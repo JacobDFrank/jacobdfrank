@@ -1,0 +1,140 @@
+// ── Homepage projects, poster style (Archive.jsx) ────────────────────────────
+// No boxes: each project is its image on the blue, with a numbered title and a
+// year sticker overlapping it, and one line of text underneath. Like objects
+// laid out on a poster, but kept in a tidy, numbered grid.
+
+.project {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    color: $color-paper;
+    text-decoration: none;
+}
+
+.project-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    // Clip only the image (below), so the sticker can hang over the edge.
+    isolation: isolate;
+    transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    img,
+    .project-card__thumb-fallback {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        box-shadow: 0 14px 34px rgba(0, 0, 30, 0.35);
+    }
+
+    img {
+        display: block;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+    // Legibility gradient under the title.
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 40% 0 0;
+        border-radius: 0 0 14px 14px;
+        background: linear-gradient(to top, rgba(18, 0, 70, 0.88), rgba(18, 0, 70, 0));
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .project:hover &,
+    .project:focus-visible & {
+        translate: 0 -6px;
+        rotate: -1deg;
+    }
+}
+
+.project-card__thumb-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $color-background-secondary;
+    font-family: $serif;
+    font-size-adjust: none;
+    font-size: 14rem;
+    line-height: 1;
+    color: rgba($color-primary, 0.6);
+}
+
+// Numbered title over the bottom of the image.
+.project-card__title {
+    position: absolute;
+    z-index: 2;
+    left: 1.75rem;
+    right: 1.75rem;
+    bottom: 1.5rem;
+    width: auto !important;
+    margin: 0;
+    padding: 0;
+    font-family: $display;
+    font-size-adjust: none;
+    font-weight: 400;
+    font-size: 4.25rem;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: $color-paper;
+    text-shadow: 0 1px 14px rgba(18, 0, 70, 0.5);
+}
+
+.project-card__num {
+    display: block;
+    font-family: $meta;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.55em;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    letter-spacing: 0;
+    color: $color-primary;
+    margin-bottom: 0.15em;
+}
+
+.project-card__line {
+    display: block;
+    margin-top: 1.25rem;
+    // Project subheader: metadata role.
+    font-family: $meta;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: rgba($color-paper, 0.82);
+    transition: color 0.2s ease;
+
+    .project:hover & { color: $color-primary; }
+}
+
+// Year sticker, hanging off the image's top-right corner.
+.project-card__year {
+    position: absolute;
+    z-index: 3;
+    top: -1.75rem;
+    right: -1.25rem;
+    --size: 6.25em;
+    font-size: 1.35rem;
+}
+
+.project:focus-visible {
+    outline: none;
+
+    .project-card__media {
+        outline: 3px solid $color-primary;
+        outline-offset: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card__media { transition: none; }
+    .project:hover .project-card__media { translate: none; rotate: none; }
+}
