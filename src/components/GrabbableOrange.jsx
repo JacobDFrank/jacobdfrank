@@ -16,7 +16,16 @@
  * for a sphere looks the same as turning it.
  *
  * Mouse/pen: a 3px drag starts the grab, so a plain click still follows
- * `href`. Touch: press and hold briefly to grab, so swiping still scrolls.
+ * `href`. Touch: press and hold briefly to grab, so swiping still scrolls;
+ * a quick tap tosses the orange up into the air. Tapping or clicking a
+ * thrown orange tosses it again.
+ *
+ * Once an orange has been taken off its spot, a compost bin pops up in the
+ * footer (Footer → CompostBin) and stays while any thrown orange is around.
+ * Carry an orange toward it and the orange shrinks to fit the bin's opening;
+ * let go over it and the orange is gobbled up. The two talk through window
+ * events: orange:count, orange:over, orange:release.
+ *
  * prefers-reduced-motion: the orange stays put.
  */
 
@@ -37,6 +46,42 @@ const SPHERE = 0.415;      // visible sphere radius as a fraction of the box
 const GRAB_PX = 3;         // mouse drag distance that starts a grab
 const HOLD_MS = 170;       // touch press-and-hold before a grab
 const MAX_FLYERS = 6;      // oldest thrown orange is cleared past this
+const TAP_MS = 260;        // a press shorter than this, that doesn't move…
+const TAP_PX = 10;         // …more than this, is a tap: toss the orange
+const PHONE = '(max-width: 650px)'; // $sm
+
+const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
+
+// A tap sends the orange up and a little to one side.
+const tossVelocity = () => ({
+  vx: (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 4),
+  vy: -(13 + Math.random() * 4), // rises ~220–340px: stays mostly on screen
+});
+
+// How many thrown oranges are on the page (the bin shows while any are).
+let liveFlyers = 0;
+const countFlyers = (delta) => {
+  liveFlyers = Math.max(0, liveFlyers + delta);
+  emit('orange:count', liveFlyers);
+};
+
+// The bin's opening: centre and width, in viewport px.
+const binMouth = () => {
+  const bin = document.querySelector('.compost-bin--shown');
+  if (!bin) return null;
+  const r = bin.getBoundingClientRect();
+  // Body top spans 32 of the SVG's 48 units; its rim sits ~34% down.
+  return { x: r.left + r.width / 2, y: r.top + r.height * 0.34, w: r.width * (32 / 48) };
+};
+
+// Is (x, y) over the footer's compost bin (with a little forgiveness)?
+const overBin = (x, y) => {
+  const bin = document.querySelector('.compost-bin--shown');
+  if (!bin) return null;
+  const r = bin.getBoundingClientRect();
+  const pad = 22;
+  return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad ? r : null;
+};
 
 const setCursor = (state) => {
   const b = document.body;
@@ -44,6 +89,33 @@ const setCursor = (state) => {
   if (state === 'grab') b.classList.add('orange-native-pointer');
   if (state === 'grabbing') b.classList.add('orange-native-grabbing');
 };
+
+// Hand cursor, shared by every orange on the page: closed while any orange is
+// held, open while the mouse is over any grabbable orange, else the normal
+// cursor. Oranges report in by key, so one orange can't switch off another's.
+const hovered = new Set();
+let holdingCount = 0;
+const updateCursor = () => setCursor(holdingCount ? 'grabbing' : hovered.size ? 'grab' : null);
+const setHover = (key, on) => {
+  if (on === hovered.has(key)) return;
+  if (on) hovered.add(key); else hovered.delete(key);
+  updateCursor();
+};
+const setHolding = (delta) => {
+  holdingCount = Math.max(0, holdingCount + delta);
+  updateCursor();
+};
+
+// Last mouse position, so a thrown orange can tell when it moves under a
+// cursor that's standing still.
+const mouse = { x: -1e4, y: -1e4 };
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse.x = e.clientX; mouse.y = e.clientY;
+  }, { passive: true, capture: true });
+  document.addEventListener('mouseleave', () => { mouse.x = -1e4; mouse.y = -1e4; });
+}
 
 // Visible-viewport probe: window.innerHeight is unreliable on iOS.
 const viewport = () => {
@@ -69,7 +141,7 @@ const floorY = () => {
 };
 
 // ── A thrown orange ──────────────────────────────────────────────────────────
-const FlyingOrange = ({ data, decorations, onGrabStart }) => {
+const FlyingOrange = ({ data, decorations, onRemove }) => {
   const elRef = useRef(null);
   const artRef = useRef(null);
 
@@ -82,7 +154,11 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
     art.appendChild(data.snap);
 
     const W = data.rect.width;
-    const shrink = Math.min(0.8, 150 / (W * SPHERE * 2));
+    // Thrown size: ~112px across on desktop (¾ of the old 150px, so it never
+    // looks half the size of a project card), ~150px on phones.
+    const thrownPx = window.matchMedia(PHONE).matches ? 150 : 112;
+    const shrink = data.shrink || Math.min(0.6, thrownPx / (W * SPHERE * 2));
+    let target = shrink;     // size the scale spring heads for
 
     // State: centre position, velocity, scale spring, squash, roll.
     let cx = data.rect.left + W / 2;
@@ -100,9 +176,20 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
     let samples = [];
     let raf = 0;
     let sleeping = false;
+    let gone = false;
+    let wasOver = false;
+    let press = null;        // { x, y, t } where this grab started
     let last = performance.now();
 
     const radius = () => W * SPHERE * s;
+
+    // Open hand whenever the mouse is over this orange's sphere, including
+    // when the orange rolls or falls under a cursor that isn't moving.
+    const hoverKey = `flyer-${data.id}`;
+    const checkHover = () => {
+      if (gone) return;
+      setHover(hoverKey, Math.hypot(mouse.x - cx, mouse.y - cy) <= radius());
+    };
 
     const paint = () => {
       const sx = s * (1 + squash);
@@ -117,7 +204,7 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
       last = now;
 
       // Scale spring toward the shrunk size (underdamped = cute wobble).
-      sv += (shrink - s) * 0.18 * k;
+      sv += (target - s) * 0.18 * k;
       sv *= Math.pow(0.78, k);
       s += sv * k;
       squash *= Math.pow(0.82, k);
@@ -140,7 +227,7 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
           if (Math.abs(vy) < STOP_VEL) vy = 0;
           onFloor = true;
         }
-        if (cy <= r) { cy = r; vy = Math.abs(vy) * BOUNCE_WALLS; }
+        // No ceiling: a big throw can sail off the top and fall back in.
         if (cx >= vp.w - r) { cx = vp.w - r; vx = -Math.abs(vx) * BOUNCE_WALLS; }
         if (cx <= r) { cx = r; vx = Math.abs(vx) * BOUNCE_WALLS; }
 
@@ -151,6 +238,7 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
           spinV *= Math.pow(0.99, k);
         }
         angle += spinV * k;
+        checkHover();
 
         // Sleep once it's resting and the spring has settled.
         if (onFloor && vy === 0 && Math.abs(vx) < 0.05 && Math.abs(sv) < 0.0005 && squash < 0.002) {
@@ -176,12 +264,59 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
       // Keep the grab point under the pointer as the orange shrinks.
       cx = x - offX * s;
       cy = y - offY * s;
+      const over = !!overBin(x, y);
+      if (over !== wasOver) { wasOver = over; emit('orange:over', over); }
+
+      // Nearing the bin: shrink toward the size of its opening.
+      const mouth = binMouth();
+      if (mouth) {
+        const fit = mouth.w / (W * SPHERE * 2);
+        const d = Math.hypot(x - mouth.x, y - mouth.y);
+        const NEAR = 50;   // fully bin-sized within this distance…
+        const FAR = 320;   // …starting to shrink from this far out
+        const t = Math.min(1, Math.max(0, (FAR - d) / (FAR - NEAR)));
+        const e = t * t * (3 - 2 * t); // smoothstep
+        target = shrink + (Math.min(fit, shrink) - shrink) * e;
+      }
+    };
+
+    // Into the compost bin: squash, dive in spinning, shrink to nothing.
+    const compost = (bin) => {
+      gone = true;
+      cancelAnimationFrame(raf);
+      setHover(hoverKey, false);
+      const bx = bin.left + bin.width / 2;
+      const by = bin.top + bin.height * 0.3;
+      const at = (x, y, rot, sx, sy) =>
+        `translate(${x - W / 2}px, ${y - W / 2}px) rotate(${rot}rad) scale(${sx}, ${sy})`;
+      const anim = el.animate([
+        { transform: at(cx, cy, angle, s, s), offset: 0 },
+        { transform: at(cx, cy - 10, angle - 0.3, s * 1.2, s * 0.8), offset: 0.22 },
+        { transform: at(bx, by - 26, angle + 1.2, s * 0.7, s * 0.95), offset: 0.55 },
+        { transform: at(bx, by + 8, angle + 3, 0, 0), offset: 1 },
+      ], { duration: 560, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' });
+      anim.onfinish = () => onRemove(data.id);
     };
 
     const release = () => {
       if (!dragging) return;
       dragging = false;
-      setCursor(el.matches(':hover') ? 'grab' : null);
+      setHolding(-1);
+      const lastPt = samples[samples.length - 1];
+      const bin = lastPt && overBin(lastPt.x, lastPt.y);
+      wasOver = false;
+      target = shrink;       // out of hand: back to its thrown size
+      emit('orange:release', { composted: !!bin });
+      if (bin) { compost(bin); return; }
+      checkHover();
+      // A tap (not a drag): toss it.
+      if (press && lastPt && performance.now() - press.t < TAP_MS
+          && Math.hypot(lastPt.x - press.x, lastPt.y - press.y) < TAP_PX) {
+        ({ vx, vy } = tossVelocity());
+        spinV = vx / Math.max(radius(), 1) * 0.6;
+        samples = [];
+        return;
+      }
       if (samples.length >= 2) {
         const a = samples[samples.length - 2];
         const b = samples[samples.length - 1];
@@ -195,7 +330,10 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
       samples = [];
     };
 
-    const onPointerMove = (e) => { if (dragging) moveTo(e.clientX, e.clientY); };
+    const onPointerMove = (e) => {
+      if (dragging) moveTo(e.clientX, e.clientY);
+      else if (e.pointerType === 'mouse') checkHover();
+    };
     const onTouchMove = (e) => {
       if (!dragging || !e.touches[0]) return;
       e.preventDefault(); // hold the page still while carrying the orange
@@ -203,23 +341,31 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
     };
 
     const grab = (x, y) => {
+      if (gone) return;
       dragging = true;
       vx = 0; vy = 0; spinV = 0;
       // Offset from centre, in unscaled units.
       offX = (x - cx) / s;
       offY = (y - cy) / s;
-      samples = [{ x, y, t: performance.now() }];
+      press = { x, y, t: performance.now() };
+      samples = [{ ...press }];
       squash = -0.08;
-      setCursor('grabbing');
-      onGrabStart();
+      setHolding(1);
       wake();
     };
 
-    // Start already in hand: this orange was just pulled off its spot.
-    grab(data.pointer.x, data.pointer.y);
-    // The pointer is at the orange's original size; re-centre the offset.
-    offX = data.pointer.x - cx;
-    offY = data.pointer.y - cy;
+    if (data.toss) {
+      // Tapped off its spot: straight up into the air.
+      ({ vx, vy } = data.toss);
+      spinV = vx / (W * SPHERE * shrink) * 0.6;
+    } else {
+      // Start already in hand: this orange was just pulled off its spot.
+      grab(data.pointer.x, data.pointer.y);
+      press = null; // pulled off by a drag, so never a tap
+      // The pointer is at the orange's original size; re-centre the offset.
+      offX = data.pointer.x - cx;
+      offY = data.pointer.y - cy;
+    }
 
     const onDown = (e) => {
       if (e.pointerType === 'touch' || e.button !== 0) return;
@@ -231,14 +377,10 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
       if (!t) return;
       grab(t.clientX, t.clientY);
     };
-    const onEnter = () => { if (!dragging) setCursor('grab'); };
-    const onLeave = () => { if (!dragging) setCursor(null); };
     const onResize = () => wake();
 
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('touchstart', onTouchStart, { passive: true });
-    el.addEventListener('pointerenter', onEnter);
-    el.addEventListener('pointerleave', onLeave);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
@@ -249,13 +391,13 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
 
     paint();
     raf = requestAnimationFrame(step);
+    countFlyers(1);
 
     return () => {
       cancelAnimationFrame(raf);
+      countFlyers(-1);
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('touchstart', onTouchStart);
-      el.removeEventListener('pointerenter', onEnter);
-      el.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', release);
       window.removeEventListener('pointercancel', release);
@@ -263,7 +405,8 @@ const FlyingOrange = ({ data, decorations, onGrabStart }) => {
       window.removeEventListener('touchend', release);
       window.removeEventListener('touchcancel', release);
       window.removeEventListener('resize', onResize);
-      if (dragging) setCursor(null);
+      setHover(hoverKey, false);
+      if (dragging) { setHolding(-1); emit('orange:release', { composted: false }); }
     };
     // data is fixed for the life of a flyer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -289,6 +432,7 @@ const GrabbableOrange = ({
   flyerClassName = '',
   spin = false,
   pulse = true,
+  phonePickupScale,        // on phones, scale of a picked-up orange (e.g. 0.5)
   regrowDelay = 4000,
   children,
   ...rest
@@ -297,6 +441,7 @@ const GrabbableOrange = ({
   const globeRef = useRef(null);
   const regrowTimer = useRef(0);
   const nextId = useRef(0);
+  const homeKey = useRef(`home-${Math.random().toString(36).slice(2)}`);
   const [gen, setGen] = useState(0);
   const [present, setPresent] = useState(true);
   const [ready, setReady] = useState(false);
@@ -308,10 +453,18 @@ const GrabbableOrange = ({
   useEffect(() => {
     setMounted(true);
     setCanGrab(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    return () => clearTimeout(regrowTimer.current);
+    const key = homeKey.current;
+    return () => {
+      clearTimeout(regrowTimer.current);
+      setHover(key, false);
+    };
   }, []);
 
-  const detach = useCallback((x, y) => {
+  const removeFlyer = useCallback((id) => {
+    setFlyers((list) => list.filter((f) => f.id !== id));
+  }, []);
+
+  const detach = useCallback((x, y, toss) => {
     const snap = globeRef.current && globeRef.current.snapshot();
     const box = boxRef.current;
     if (!snap || !box) return false;
@@ -326,10 +479,13 @@ const GrabbableOrange = ({
         pointer: { x, y },
         fontSize: window.getComputedStyle(box).fontSize,
         className: flyerClassName,
+        shrink: phonePickupScale && window.matchMedia(PHONE).matches ? phonePickupScale : null,
+        toss: toss ? tossVelocity() : null,
       },
     ]);
     setPresent(false);
     setReady(false);
+    setHover(homeKey.current, false); // its spot is empty now
     setPressed(false);
     clearTimeout(regrowTimer.current);
     regrowTimer.current = setTimeout(() => {
@@ -337,7 +493,7 @@ const GrabbableOrange = ({
       setPresent(true);
     }, regrowDelay);
     return true;
-  }, [flyerClassName, regrowDelay]);
+  }, [flyerClassName, regrowDelay, phonePickupScale]);
 
   // Grab gesture on the orange in its spot.
   const onPointerDown = (e) => {
@@ -374,7 +530,15 @@ const GrabbableOrange = ({
       x = t.clientX; y = t.clientY;
       if (Math.hypot(x - sx, y - sy) > 8) cleanup(); // it's a scroll
     };
-    const end = () => cleanup();
+    // A quick tap: toss it. preventDefault stops the tap from also
+    // following the link (the project-page orange is a link home).
+    const end = (ev) => {
+      cleanup();
+      if (ev.type === 'touchend') {
+        ev.preventDefault();
+        detach(x, y, true);
+      }
+    };
     const timer = setTimeout(() => {
       cleanup();
       detach(x, y);
@@ -386,7 +550,7 @@ const GrabbableOrange = ({
       window.removeEventListener('touchcancel', end);
     };
     window.addEventListener('touchmove', move, { passive: true });
-    window.addEventListener('touchend', end);
+    window.addEventListener('touchend', end, { passive: false });
     window.addEventListener('touchcancel', end);
   };
 
@@ -406,8 +570,9 @@ const GrabbableOrange = ({
               'grab-orange__body',
               gen > 0 ? 'grab-orange__body--grow' : '',
               pressed ? 'grab-orange__body--pressed' : '',
-              // Sitting in its spot, ready to grab: stickers may nudge.
-              canGrab && ready && !pressed ? 'grab-orange__body--idle' : '',
+              // The first orange, sitting in its spot: "Throw me" shakes.
+              // Once one has been taken and regrown, it has made its point.
+              canGrab && ready && !pressed && gen === 0 ? 'grab-orange__body--idle' : '',
             ].filter(Boolean).join(' ')}
           >
             {pulse && canGrab && ready && (
@@ -424,8 +589,8 @@ const GrabbableOrange = ({
                 aria-hidden="true"
                 onPointerDown={onPointerDown}
                 onTouchStart={onTouchStart}
-                onPointerEnter={() => setCursor('grab')}
-                onPointerLeave={() => { if (!document.body.classList.contains('orange-native-grabbing')) setCursor(null); }}
+                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(homeKey.current, true); }}
+                onPointerLeave={() => setHover(homeKey.current, false)}
               />
             )}
           </div>
@@ -433,7 +598,7 @@ const GrabbableOrange = ({
       </Tag>
       {mounted && ReactDOM.createPortal(
         flyers.map((f) => (
-          <FlyingOrange key={f.id} data={f} decorations={children} onGrabStart={() => {}} />
+          <FlyingOrange key={f.id} data={f} decorations={children} onRemove={removeFlyer} />
         )),
         document.body
       )}

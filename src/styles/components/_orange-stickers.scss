@@ -18,7 +18,7 @@
         transform: perspective(30em) rotateY(22deg) rotateX(32deg);
     }
     &.orange-sticker--circle {
-        right: 4%; top: 46%; --size: 6.4em;
+        right: 9%; top: 46%; --size: 6.4em; // fully on the sphere, not hanging off
         transform: perspective(30em) rotateY(36deg) rotateX(-6deg);
 
         // Stuck on a still orange, so the ring text holds still too.
@@ -30,8 +30,20 @@
     // Smaller blue "Throw me" label on the lower left, curving away below.
     &.orange-sticker--throw {
         left: 20%; top: 58%; padding: 0.6em 1.15em;
-        font-size: 0.78em;
+        font-size: 0.78em * 1.2;
         transform: perspective(30em) rotateY(-22deg) rotateX(-20deg);
+    }
+
+    // Phones, homepage orange: no "Hi!" star, so the other three have room
+    // to grow 1.25× and read on a small screen.
+    @media screen and (max-width: $sm) {
+        .hero__globe &,
+        .hero__globe--flying & {
+            &.orange-sticker--star { display: none; }
+            &.orange-sticker--oval { font-size: 1.25em; left: 10%; top: 24%; }
+            &.orange-sticker--circle { font-size: 1.25em; right: 9%; top: 40%; }
+            &.orange-sticker--throw { font-size: 1.25em; left: 12%; top: 59%; }
+        }
     }
 
     &.orange-sticker--oval::before,

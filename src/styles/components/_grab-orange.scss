@@ -143,10 +143,14 @@ $grab-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 // Cursors without the custom juice cursor (it handles its own; see
 // _juice-cursor.scss).
 body.orange-native-pointer:not(.has-juice-cursor),
-body.orange-native-pointer:not(.has-juice-cursor) * { cursor: grab !important; }
+body.orange-native-pointer:not(.has-juice-cursor) *,
+body.orange-native-pointer:not(.has-juice-cursor) *::before,
+body.orange-native-pointer:not(.has-juice-cursor) *::after { cursor: grab !important; }
 
 body.orange-native-grabbing:not(.has-juice-cursor),
-body.orange-native-grabbing:not(.has-juice-cursor) * { cursor: grabbing !important; }
+body.orange-native-grabbing:not(.has-juice-cursor) *,
+body.orange-native-grabbing:not(.has-juice-cursor) *::before,
+body.orange-native-grabbing:not(.has-juice-cursor) *::after { cursor: grabbing !important; }
 
 @media (prefers-reduced-motion: reduce) {
     .grab-orange__body--grow { animation: none; }

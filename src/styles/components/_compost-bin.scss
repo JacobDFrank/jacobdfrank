@@ -1,0 +1,141 @@
+// ── Compost bin (CompostBin.jsx) ─────────────────────────────────────────────
+// Pops up just right of the last footer sticker while an orange is in hand.
+// On phones the footer row is full, so it sits above the footer's right end.
+
+$bin-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+.site-footer__links { position: relative; }
+
+.compost-bin {
+    position: absolute;
+    left: calc(100% - 0.5rem);
+    top: 50%;
+    width: 52px;
+    height: 63px;
+    margin-top: -36px;
+    pointer-events: none;
+
+    @media screen and (max-width: $sm) {
+        // Containing block becomes the footer itself.
+        left: auto;
+        right: 10px;
+        top: auto;
+        bottom: calc(100% + 12px);
+        margin-top: 0;
+        width: 52px;
+        height: 63px;
+    }
+}
+
+@media screen and (max-width: $sm) {
+    .site-footer__links { position: static; }
+}
+
+.compost-bin__art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-origin: 50% 100%;
+    scale: 0;
+    rotate: -25deg;
+    opacity: 0;
+    transition: scale 0.35s $bin-spring, rotate 0.35s $bin-spring, opacity 0.15s ease;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 30, 0.4));
+
+    svg { display: block; overflow: visible; }
+
+    .compost-bin--shown & {
+        scale: 1;
+        rotate: 6deg;
+        opacity: 1;
+    }
+
+    // An orange hovering over it: lean in, eager.
+    .compost-bin--open & {
+        scale: 1.14;
+        rotate: -4deg;
+    }
+
+    // Gulp: squash down, stretch up, wobble, settle.
+    &--munch { animation: compost-munch 0.75s $bin-spring 0.45s both; }
+}
+
+.compost-bin__body {
+    fill: $sticker-green;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.compost-bin__rib {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.18);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.compost-bin__leaf { fill: $sticker-cream; }
+
+.compost-bin__vein {
+    fill: none;
+    stroke: $sticker-green;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+}
+
+.compost-bin__lid {
+    fill: #27773f; // a shade darker than the body
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    transition: rotate 0.3s $bin-spring, translate 0.3s $bin-spring;
+
+    .compost-bin--open & {
+        rotate: -42deg;
+        translate: -1px -2px;
+    }
+
+    // Lid pops up as the orange drops in, then claps shut.
+    .compost-bin__art--munch & { animation: compost-lid 0.75s ease-out 0.3s both; }
+}
+
+@keyframes compost-munch {
+    0%   { scale: 1 1; }
+    25%  { scale: 1.25 0.75; }
+    50%  { scale: 0.85 1.2; rotate: -8deg; }
+    70%  { scale: 1.08 0.94; rotate: 7deg; }
+    100% { scale: 1; rotate: 6deg; }
+}
+
+@keyframes compost-lid {
+    0%   { rotate: -42deg; }
+    35%  { rotate: -55deg; translate: 0 -5px; }
+    60%  { rotate: 4deg; translate: 0 0; }
+    100% { rotate: 0deg; }
+}
+
+// Leaf puffs on a gulp.
+.compost-bin__puff {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    width: 9px;
+    height: 6px;
+    border-radius: 0 100% 0 100%;
+    background: #7cc576;
+    opacity: 0;
+
+    .compost-bin__art--munch & { animation: compost-puff 0.7s ease-out 0.5s both; }
+
+    &--1 { --dx: -20px; --dy: -22px; --r: -60deg; }
+    &--2 { --dx: 2px;   --dy: -30px; --r: 20deg; background: $sticker-cream; }
+    &--3 { --dx: 20px;  --dy: -20px; --r: 80deg; }
+}
+
+@keyframes compost-puff {
+    0%   { opacity: 0; translate: -50% 0; rotate: 0deg; scale: 0.4; }
+    20%  { opacity: 1; }
+    100% { opacity: 0; translate: calc(-50% + var(--dx)) var(--dy); rotate: var(--r); scale: 1.1; }
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import Sticker from './Sticker';
 import AboutLightbox from './AboutLightbox';
+import CompostBin from './CompostBin';
 
 // Fixed footer: contact links as oval fruit-label stickers.
 const LINKS = [
@@ -48,6 +49,8 @@ const Footer = () => {
               {label}
             </Sticker>
           ))}
+          {/* Appears while an orange is in hand; drop the orange in it. */}
+          <CompostBin />
         </nav>
       </footer>
       <AboutLightbox open={aboutOpen} onClose={closeAbout} />

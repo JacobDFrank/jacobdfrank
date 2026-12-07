@@ -1,19 +1,27 @@
 // Custom cursor + per-click flying juice droplets.
+// Rules list ::before/::after too: the global cursor rule in index.scss sets
+// them, and a thrown orange's grab area is its ::before.
 // Press: orange squeezes tight + twists. Release: springs back.
 // Droplets: real DOM spans that translate outward and fade out.
 
 body.has-juice-cursor,
-body.has-juice-cursor * {
+body.has-juice-cursor *,
+body.has-juice-cursor *::before,
+body.has-juice-cursor *::after {
     cursor: none !important;
 }
 
 body.has-juice-cursor.orange-native-pointer,
-body.has-juice-cursor.orange-native-pointer * {
+body.has-juice-cursor.orange-native-pointer *,
+body.has-juice-cursor.orange-native-pointer *::before,
+body.has-juice-cursor.orange-native-pointer *::after {
     cursor: grab !important;
 }
 
 body.has-juice-cursor.orange-native-grabbing,
-body.has-juice-cursor.orange-native-grabbing * {
+body.has-juice-cursor.orange-native-grabbing *,
+body.has-juice-cursor.orange-native-grabbing *::before,
+body.has-juice-cursor.orange-native-grabbing *::after {
     cursor: grabbing !important;
 }
 

@@ -111,7 +111,7 @@ const Archive = () => {
   );
 
   return (
-    // Poster-style grid: each project is just its image, with a numbered
+    // Poster-style grid: each project is just its image, with a
     // title and a year sticker overlapping it and one line of text below.
     <section className="projects grid projects--poster" id="projects" ref={sectionRef}>
       <h2 className="projectListing--title">A few past projects</h2>
@@ -131,7 +131,6 @@ const Archive = () => {
                   </span>
                 )}
                 <h3 className="project-card__title">
-                  <span className="project-card__num" aria-hidden="true">{i + 1}.</span>
                   {name}
                 </h3>
                 {when && (

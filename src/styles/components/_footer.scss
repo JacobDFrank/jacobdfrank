@@ -32,11 +32,28 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    // Same blue as the page with a gold squiggle along the top; slightly
-    // see-through so content scrolling under it stays visible.
-    background: rgba($color-background, 0.86);
-    backdrop-filter: blur(10px) saturate(1.2);
-    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    // Same blue as the page with a gold squiggle along the top. The blue is
+    // on ::after so its top edge can follow the squiggle (nothing shows
+    // through under the wave).
+    isolation: isolate;
+
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: -5px 0 0; // up to the squiggle's crests
+        background: rgba($color-background, 0.86);
+        backdrop-filter: blur(10px) saturate(1.2);
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        // Wave-shaped top edge (same curve as the squiggle), solid below.
+        $wave-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0.5 12 5 T24 5 V10 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+        -webkit-mask:
+            $wave-fill repeat-x left top / 24px 10px,
+            linear-gradient(#000, #000) no-repeat left 10px / 100% calc(100% - 10px);
+        mask:
+            $wave-fill repeat-x left top / 24px 10px,
+            linear-gradient(#000, #000) no-repeat left 10px / 100% calc(100% - 10px);
+    }
 
     // The squiggle: a repeating wave drawn in gold, sitting on the top edge.
     &::before {
@@ -59,7 +76,10 @@ body {
     padding: 0 2rem;
 
     @media screen and (max-width: $sm) {
-        gap: 5px;
+        // Visible space between stickers: 6px on a small phone, widening to
+        // 12px by $sm. The gap is measured between the stickers' boxes, so it
+        // adds their white die-cut edges (~2.5px each side) on top.
+        gap: clamp(11px, calc(11px + (100vw - 375px) * 0.0218), 17px);
         padding: 0 8px;
         flex-wrap: nowrap;
     }
@@ -73,7 +93,7 @@ body {
 
     @media screen and (max-width: $sm) {
         // One row on any phone: 12px at 375px wide, shrinking a little below.
-        font-size: min(12px, 3.15vw);
-        padding: 0.4em 0.6em;
+        font-size: min(11.5px, 3.05vw);
+        padding: 0.4em 0.55em;
     }
 }
