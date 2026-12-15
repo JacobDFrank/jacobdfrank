@@ -112,6 +112,10 @@ $hero-g-max: 600px;
     letter-spacing: -0.01em;
     color: $paper;
     text-align: center;
+
+    @media screen and (max-width: $sm) {
+        font-size: max(20px, calc(var(--g) * 0.055));
+    }
 }
 
 .hero__about {
@@ -124,5 +128,9 @@ $hero-g-max: 600px;
     @media screen and (max-width: $small-width) {
         margin-top: 3.5rem;
         padding: 0 $side-padding-small;
+    }
+
+    @media screen and (max-width: $sm) {
+        font-size: 21px;
     }
 }

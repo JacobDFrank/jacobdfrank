@@ -89,7 +89,7 @@ $grab-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     inset: 8.5%;
     z-index: 5;
     border-radius: 50%;
-    touch-action: auto;
+    touch-action: none;
 }
 
 // A thrown orange: fixed to the viewport, moved by transform from JS.

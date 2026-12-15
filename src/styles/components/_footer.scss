@@ -3,8 +3,8 @@
 // entrance animation's transform.
 
 $footer-height: 60px;
-// Phones: a slim single row.
-$footer-height-mobile: 36px;
+// Phones: one row with room for finger-sized links.
+$footer-height-mobile: 60px;
 // Room between the last content and the footer when scrolled to the end.
 $footer-clearance: 72px;
 
@@ -13,6 +13,10 @@ body {
 
     @media screen and (max-width: $sm) {
         padding-bottom: $footer-height-mobile + $footer-clearance;
+    }
+
+    @media screen and (max-width: 374px) {
+        padding-bottom: 112px + $footer-clearance;
     }
 }
 
@@ -26,6 +30,10 @@ body {
 
     @media screen and (max-width: $sm) {
         height: $footer-height-mobile;
+    }
+
+    @media screen and (max-width: 374px) {
+        height: 112px;
     }
     padding-bottom: env(safe-area-inset-bottom);
     box-sizing: content-box;
@@ -72,16 +80,18 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2.25rem;
+    gap: 16px;
     padding: 0 2rem;
 
     @media screen and (max-width: $sm) {
-        // Visible space between stickers: 6px on a small phone, widening to
-        // 12px by $sm. The gap is measured between the stickers' boxes, so it
-        // adds their white die-cut edges (~2.5px each side) on top.
-        gap: clamp(11px, calc(11px + (100vw - 375px) * 0.0218), 17px);
+        gap: 8px;
         padding: 0 8px;
         flex-wrap: nowrap;
+    }
+
+    @media screen and (max-width: 374px) {
+        width: 100%;
+        flex-wrap: wrap;
     }
 }
 
@@ -92,8 +102,11 @@ body {
     padding: 0.6em 1.25em;
 
     @media screen and (max-width: $sm) {
-        // One row on any phone: 12px at 375px wide, shrinking a little below.
-        font-size: min(11.5px, 3.05vw);
-        padding: 0.4em 0.55em;
+        font-size: $mobile-text-min;
+        min-height: 44px;
+        flex-shrink: 0;
+        letter-spacing: 0;
+        padding: 0.4em 0.3em;
+        box-shadow: 0 0 0 calc(0.22em - 2px) #fff, $sticker-shadow;
     }
 }

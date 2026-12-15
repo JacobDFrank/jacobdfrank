@@ -16,7 +16,7 @@
  * for a sphere looks the same as turning it.
  *
  * Mouse/pen: a 3px drag starts the grab, so a plain click still follows
- * `href`. Touch: press and hold briefly to grab, so swiping still scrolls;
+ * `href`. Touch: drag or press and hold briefly to grab;
  * a quick tap tosses the orange up into the air. Tapping or clicking a
  * thrown orange tosses it again.
  *
@@ -440,6 +440,7 @@ const GrabbableOrange = ({
   const boxRef = useRef(null);
   const globeRef = useRef(null);
   const regrowTimer = useRef(0);
+  const gestureCleanup = useRef(null);
   const nextId = useRef(0);
   const homeKey = useRef(`home-${Math.random().toString(36).slice(2)}`);
   const [gen, setGen] = useState(0);
@@ -456,6 +457,7 @@ const GrabbableOrange = ({
     const key = homeKey.current;
     return () => {
       clearTimeout(regrowTimer.current);
+      if (gestureCleanup.current) gestureCleanup.current();
       setHover(key, false);
     };
   }, []);
@@ -518,17 +520,22 @@ const GrabbableOrange = ({
   };
 
   const onTouchStart = (e) => {
-    if (!ready || !e.touches[0]) return;
+    if (!ready || e.touches.length !== 1) return;
+    if (gestureCleanup.current) gestureCleanup.current();
     const t0 = e.touches[0];
     let x = t0.clientX;
     let y = t0.clientY;
     const sx = x;
     const sy = y;
+    setPressed(true);
     const move = (ev) => {
       const t = ev.touches[0];
       if (!t) return;
+      ev.preventDefault();
       x = t.clientX; y = t.clientY;
-      if (Math.hypot(x - sx, y - sy) > 8) cleanup(); // it's a scroll
+      if (Math.hypot(x - sx, y - sy) < TAP_PX) return;
+      cleanup();
+      detach(x, y);
     };
     // A quick tap: toss it. preventDefault stops the tap from also
     // following the link (the project-page orange is a link home).
@@ -545,11 +552,14 @@ const GrabbableOrange = ({
     }, HOLD_MS);
     const cleanup = () => {
       clearTimeout(timer);
+      setPressed(false);
       window.removeEventListener('touchmove', move);
       window.removeEventListener('touchend', end);
       window.removeEventListener('touchcancel', end);
+      gestureCleanup.current = null;
     };
-    window.addEventListener('touchmove', move, { passive: true });
+    gestureCleanup.current = cleanup;
+    window.addEventListener('touchmove', move, { passive: false });
     window.addEventListener('touchend', end, { passive: false });
     window.addEventListener('touchcancel', end);
   };

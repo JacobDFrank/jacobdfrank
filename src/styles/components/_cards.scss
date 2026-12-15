@@ -103,6 +103,10 @@
     transition: color 0.2s ease;
 
     .project:hover & { color: $color-primary; }
+
+    @media screen and (max-width: $sm) {
+        font-size: 18px;
+    }
 }
 
 // Year sticker, hanging off the image's top-right corner.
@@ -116,6 +120,10 @@
 
     // Year ranges sit on two lines ("2019–" / "2021").
     &--range .sticker__content { line-height: 1.05; }
+
+    @media screen and (max-width: $sm) {
+        font-size: $mobile-text-min;
+    }
 }
 
 .project:focus-visible {

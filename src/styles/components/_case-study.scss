@@ -1454,6 +1454,11 @@
         svg {
             display: block;
         }
+
+        @media screen and (max-width: $sm) {
+            width: 44px;
+            height: 44px;
+        }
     }
 
     // Horizontally scrollable strip — programmatically scrolled to keep
@@ -1541,6 +1546,8 @@
     &__item {
         font-family: $mono;
         font-size: 13px;
+        font-weight: 600;
+        -webkit-text-stroke: 0.35px currentColor;
         line-height: 1; // locks item height to exactly 13px so pill height = 43px
         // rgba(9,41,186,0.75) on white ≈ 5.1:1 — WCAG AA ✓
         color: rgba($color-background, 0.75);
@@ -1555,11 +1562,17 @@
 
         &--active {
             color: $color-background; // full blue — 9.49:1 on white (WCAG AAA ✓)
-            font-weight: 600;
+            font-weight: 800;
+            -webkit-text-stroke-width: 0.5px;
             text-decoration: underline;
             text-underline-offset: 3px;
         }
+
+        @media screen and (max-width: $sm) {
+            font-size: 16px;
+        }
     }
+
 }
 
 
@@ -1983,5 +1996,19 @@
             color: rgba($color-paper, 0.8);
             margin-bottom: 0 !important;
         }
+    }
+}
+
+@media screen and (max-width: $sm) {
+    .cs-projects-flyout__item.sticker,
+    .cs-hn--pill,
+    .cs-hn--monogram,
+    .cs-hn--label .cs-hn__meta,
+    .cs-hn--label .cs-hn__name,
+    .cs-nav__num,
+    .cs-stats__label,
+    .cs-action-grid__name,
+    .cs-numbered-list__num {
+        font-size: $mobile-text-min;
     }
 }
