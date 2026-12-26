@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puebla save list</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="76 places to eat, drink, see, shop and stay in and around Puebla, Mexico, from six travel articles, each with a Google Maps link and a short note to copy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Caprasimo&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1433);--ink:light-dark(#14204d,#eef1ff);--soft:light-dark(#52608f,#aab6e6);--line:light-dark(#cfd7f2,#2b3a78);--blue:light-dark(#1b3fae,#1b3fae);--link:light-dark(#1b3fae,#a9bdff);--sun:#f6b81a;--warn:light-dark(#fff1c9,#3a3014);--warnink:light-dark(#5b4000,#ffdf8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#1b3fae;color:#fff}
+.tiles{display:block;width:100%;height:72px}
+.in{max-width:1080px;margin:auto;padding:0 20px}
+header .in{padding-block:26px 28px}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,50px)}
+header p{margin:12px 0 0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px 6px}
+button,.go{font:600 15px/1.2 "Albert Sans",system-ui,sans-serif;min-height:44px;border-radius:8px;padding:10px 14px;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{display:inline-flex;align-items:center;background:var(--sun);border-color:var(--sun);color:#1d1600;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go:focus-visible{outline-color:var(--link)}
+#count{margin-inline-start:auto;font-weight:700}
+h2{font-size:32px;margin:36px 0 6px}
+ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--blue)}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+li input{width:24px;height:24px;margin:2px 0 0 6px;accent-color:#1b3fae;cursor:pointer}
+h3{font-size:18px;line-height:1.3;margin:0}
+.src{color:var(--soft);font-size:14px;font-weight:400;margin-inline-start:8px}
+.note{margin:4px 0 0;max-width:68ch}
+.flag{display:inline-block;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--warn);color:var(--warnink);font-size:14px;max-width:68ch}
+.act{display:flex;gap:8px}
+li.done:not([data-hold]) :is(.note,.flag,.act){display:none}
+.upd,li.done .upd{display:none}li.stale .upd{display:inline-block}
+li.done h3{color:var(--soft);text-decoration:line-through}
+#gone li{grid-template-columns:minmax(0,1fr)}
+a{color:var(--link)}
+footer{margin-top:44px;background:#1b3fae;color:#fff;padding:26px 0 34px}footer a{color:#fff}footer p{margin:0 0 8px;max-width:75ch}
+#empty{padding:24px 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+@media(max-width:760px){li{grid-template-columns:40px minmax(0,1fr)}.act{grid-column:2;margin-top:10px;flex-wrap:wrap}#count{margin-inline-start:0;width:100%}.src{display:block;margin:0}}
+</style>
+</head>
+<body>
+<header>
+<svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="72" height="72" patternUnits="userSpaceOnUse"><rect width="72" height="72" fill="#fff"/><g fill="#1b3fae"><path d="M0 0h22A22 22 0 0 1 0 22zM72 0v22A22 22 0 0 1 50 0zM0 72V50a22 22 0 0 1 22 22zM72 72H50a22 22 0 0 1 22-22z"/><path d="M36 8q9 14 0 22q-9-8 0-22zM36 64q9-14 0-22q-9 8 0 22zM8 36q14-9 22 0q-8 9-22 0zM64 36q-14-9-22 0q8 9 22 0z"/></g><circle cx="36" cy="36" r="6" fill="#f6b81a"/><g fill="#f6b81a"><circle cx="20" cy="20" r="3"/><circle cx="52" cy="20" r="3"/><circle cx="20" cy="52" r="3"/><circle cx="52" cy="52" r="3"/></g><path d="M0 0h72v72H0z" fill="none" stroke="#c6d0f2"/></pattern></defs><rect width="100%" height="72" fill="url(#t)"/></svg>
+<div class="in"><h1>Puebla save list</h1>
+<p>76 places in and around Puebla, Mexico, from six travel articles, with a note on why to go. Save the ones you like to your own Google Maps.</p>
+<p>The yellow button copies the note and opens the place in Google Maps. There, press Save, pick Want to go, and paste the note. The place is ticked off here for you. Untick it to get the note back.</p></div>
+</header>
+<main class="in">
+<div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+<div class="bar" id="bar" role="group" aria-label="Filters"></div>
+<div id="list"></div>
+<p id="empty" hidden>Nothing left to save with this filter.</p>
+<section id="gone"><h2>Skip these</h2><ul></ul></section>
+</main>
+<footer><div class="in">
+<p>Articles: <a href="https://www.nytimes.com/2008/03/09/travel/09hours.html" target="_blank" rel="noopener noreferrer">New York Times, 2008</a>, <a href="https://www.nytimes.com/2012/04/22/travel/36-hours-in-puebla-mexico.html" target="_blank" rel="noopener noreferrer">2012</a>, <a href="https://www.nytimes.com/2013/09/15/travel/savoring-the-pleasures-of-puebla-mexico.html" target="_blank" rel="noopener noreferrer">2013</a>, <a href="https://www.nytimes.com/2018/11/27/t-magazine/puebla-mexico-travel-guide.html" target="_blank" rel="noopener noreferrer">2018</a>, <a href="https://www.forbes.com/sites/forbestravelguide/2025/02/06/how-to-eat-like-a-local-in-puebla-mexico/" target="_blank" rel="noopener noreferrer">Forbes, 2025</a>, <a href="https://foodandwineespanol.com/destinos/guias-de-viaje/24-horas-para-saborear-puebla/" target="_blank" rel="noopener noreferrer">Food &amp; Wine en Español, 2025</a></p>
+</div></footer>
+<script>
+{
+// [name on Google Maps, listing id, article years, note, warning]
+const PLACES={
+Eat:[
+["El Patio y las Ranas (Las Ranas)","0x85cfc0e76f6ba4a7:0xececf95756b48044","2012 2013","nyt 2012/2013 tacos árabes (pork off the spit on flatbread, a puebla original) and spicy, meaty cowboy beans, expect a wait",""],
+["Fonda La Mexicana","0x85cfc0dd4dbf59df:0xf3cc6b5e572c342c","2012 2013","nyt 2012/2013 relaxed family restaurant, locals swear by the mole poblano","Now listed at 9 Poniente 103. The articles say 16 de Septiembre 706, but the phone number is the same."],
+["El Mural de los Poblanos","0x85cfc0ee6acabbc3:0xfbf87c1c2a54522c","2013 2018 forbes fw","nyt 2013/2018 leafy courtyard with a mural of local heroes, a more elegant place for local dishes, get the cemita sampler or chiles en nogada. forbes 2025 one of the best for mole poblano and pipián. food & wine 2025 go for breakfast, get the three-mole enchiladas",""],
+["Augurio","0x85cfc0e804a1f433:0x3987f10bd3f89dee","2018 forbes","nyt 2018 chef angel vázquez, go for his great-grandmother's mole poblano (14 ingredients, no chocolate) and the chanclas. forbes 2025 the banyan tree chef's pick for the best mole in puebla",""],
+["Intro","0x85cfc719e2918b6b:0x8a2e410528ec60bd","2018","nyt 2018 angel vázquez's first restaurant, mixes swedish, thai and other cuisines with flavors he grew up on","Well outside the centro, on Atlixcáyotl."],
+["Mesón Sacristía de la Compañía","0x85cfc62abdd0e7ed:0xed089a03276430eb","2008","nyt 2008 one of the best places for mole poblano, in an 18th-century mansion where nearly all the antiques are for sale, also does cooking classes","Maps lists it as a hotel with no rates showing. Call before going for dinner."],
+["Hotel Boutique Casona de la China Poblana","0x85cfc0e63f9efbd9:0xb67da74899886358","2012","nyt 2012 breakfast in a terra-cotta courtyard, chilaquiles or eggs with huitlacoche, nopal and corn","Maps lists only the hotel. Check that the restaurant still serves breakfast."],
+["Las Poblanitas del Carmen","0x85cfc0c226e4fec9:0x32d266f91a8341e9","2008 2013","nyt 2008/2013 follow the long line for cemitas, sesame roll with meat, poblano peppers, oaxaca cheese, avocado and chipotle",""],
+["Mercado del Carmen","0x85cfc1ed70235d75:0x7b290455d3e9f6bf","2008 2013","nyt 2008/2013 traditional market where locals shop for mole ingredients, known for its cemitas",""],
+["Taquería Los Ángeles","0x85cfc0ef586f81f1:0xe8414818be8466ea","2008","nyt 2008 late-night tacos árabes on the way home",""],
+["La Oriental (La cuna del taco árabe)","0x85cfc0e7837f9355:0x82068ffae5a572fa","2013","nyt 2013 hugely popular family spot for tacos árabes, pork shaved off the spit","It has several branches and the article doesn't say which. This one is near the zócalo."],
+["Molotes by Jardín del Carmen","0x85cfc0c2f9c0f00b:0xca2ef7ddfac7bb69","2013","nyt 2013 writer's favorite food in puebla, women frying mushroom or cheese molotes (like empanadas) in an alley off 16 de septiembre, one block toward the zócalo from here","No Maps listing found, so this pin is the garden across from the alley. The vendors may no longer be there."],
+["Mercado de Sabores Poblanos","0x85cfc0d8c4d93e5d:0xdd3934a16551b96e","2012","nyt 2012 big modern take on a traditional market, stalls with cemitas, sweets and other local dishes, good for lunch",""],
+["Nuni","0x85cfc163e849e89f:0xe8f1bf85239d2c6b","fw","food & wine 2025 chef xchel gonzález's contemporary puebla cooking, seasonal menu, get the ecosistema de las chinampas (tamal) and the duck dumplings with mole",""],
+["Salón Mezcalli","0x85cfc1f8bdad9acb:0x14d1e0b2d6a24f8e","fw","food & wine 2025 dinner and mezcal from chef liz galicia, one of the best mezcal lists in the city, get the cemita stuffed with chalupas or the chanclas",""],
+["Antojitos Acapulco","0x85cfc0dd666d2c61:0xcb39d4a728aa201c","forbes","forbes 2025 best pelonas (fried bread sandwich with shredded beef, lettuce and salsa), just off the zócalo",""],
+["La Selva","0x85cfc0e4a5651823:0x957b43d0a1e35a32","forbes","forbes 2025 longtime favorite for chalupas, get the sampler to try the different salsas",""],
+["El Ranchito","0x85cfc0e4b7266d1b:0x1f9218e416bda833","forbes","forbes 2025 another longtime favorite for chalupas, near the banyan tree",""],
+["La Gran Fama","0x85cfc6267fade5e1:0xdca730b0b08392e7","forbes","forbes 2025 legendary sweets bakery from the 1890s, get tortitas de santa clara (cookies with pumpkin seed glaze) and camotes","It has several branches. This one is in the centro, on 6 Oriente."],
+["Custodia","0x85cfc1b37eba2f37:0x218a82de274415d2","forbes","forbes 2025 fine dining at the cartesiano hotel, innovative takes on classic dishes",""],
+["Restaurante La Noria","0x85cfc73251300001:0x4c156b4142cc49ad","forbes","forbes 2025 the banyan tree chef's other pick for the best mole in puebla","Outside the centro, at 41 Poniente 2120."],
+["La Distral","0x85cfc7001f4fd4af:0x4115d583e37fbb85","forbes","forbes 2025 modern mexican at the grand fiesta americana, go for the mole poblano with chicken","Outside the centro, in Angelópolis. Only 3.5 stars on Maps, from 25 reviews."]],
+Drink:[
+["La Pasita","0x85cfc0e89b16c147:0xbb676c6f34845116","2008 2013 forbes","nyt 2008/2013 tiny bar crammed with knickknacks, get a shot of pasita (raisin liqueur) with goat cheese, or the rompope (eggnog). forbes 2025 oldest and most famous cantina in town",""],
+["Licorería San Pedrito","0x85cfc0e804c3c455:0xf80efbe8b39d0601","2018 forbes","nyt 2018 unfussy cocktail bar with rare mezcals, known for pulque and the grosellita (aguardiente, lemon, gooseberry soda). forbes 2025 makes its own spirits and revives old drinks, try the pasita","Forbes links to the Cholula branch. This pin is the one in the centro."],
+["Mezcalería Miel de Agave","0x85cfc0dd3e2ebfcb:0x70c7208878ecca8b","2018","nyt 2018 one of puebla's excellent, unfussy cocktail bars",""],
+["Central de Agaves","0x85cfc786ee99fa9d:0x423dfbd1bdb65784","2018","nyt 2018 another of puebla's excellent, unfussy cocktail bars",""],
+["Utopia, Belgian Beer & Bistro","0x85cfc0c2ac1adc83:0x6b446605e63ba766","2012","nyt 2012 one of the best beer bars in mexico, 80 bottled beers and belgian pub snacks","Now listed at 9 Oriente 6B, not 1B."],
+["Breve Espacio Puebla","0x85cff83d86798a07:0x68f23c1320e7742e","2012","nyt 2012 art cafe and bar full of books, small stage with anything from brazilian jazz to flamenco",""],
+["Bar at Hotel Royalty","0x85c5560e0364a167:0x253dd1c1154fc624","2008","nyt 2008 order a menjul (mexican mojito) on the front patio, great afternoon people watching on the zócalo","The hotel is now voco Royalty. The bar, Los Portales, has no listing of its own."],
+["Profética","0x85dabd965235f3a9:0x3d288ae1b469b3db","2012 2013","nyt 2012/2013 library, bookstore and cafe in a 16th-century house, nice for breakfast or drinks with friends",""],
+["Áttico 303","0x85cfc0e655555555:0x92ea39a17b48eb8","forbes","forbes 2025 modern cocktail bar with cathedral views, get the julio reyes (tequila, ancho reyes, cucumber, mint, lime)",""],
+["Destilado Urbano","0x85cfc116ccf23acf:0x8052bc670a201944","forbes","forbes 2025 speakeasy for mexican spirits, seasonal cocktails","Maps in English may call it Urban Distillery."],
+["Menjurjería Milagros","0x85cfc7598c6fff17:0xfa8d920e81305a7c","forbes","forbes 2025 contemporary bar with eye-catching cocktails and lots of spots for photos","Outside the centro, in Angelópolis."]],
+See:[
+["Paseo Bravo","0x85cfc0d98027d0f1:0xba3f348ec7099fcb","2012","nyt 2012 plaza by Talavera-tiled church and with food carts and a cantina on the other side, good place to sit and hangout",""],
+["Zócalo de Puebla","0x85cfc0e79802f289:0x7a4c1293b30a34d6","2008 2013","nyt 2008/2013 main square with arcades and shady benches, always something to watch",""],
+["Catedral de Puebla","0x85cfc6280aa50887:0x5b21261581c701c5","2008 2013","nyt 2008/2013 look for the dome modeled on st. peter's, the carved onyx saints and the huge pipe organ",""],
+["Capilla del Rosario","0x85cfc0e739288d8b:0x11cad2f8a2c13b7f","2013 2018","nyt 2013/2018 baroque chapel in santo domingo church, nearly every inch is gold leaf, angels, onyx and talavera",""],
+["Museo Amparo","0x85cfc0e80ee17c7d:0x81b13f9dfc55a353","2008 2013 2018","nyt 2008/2013/2018 one of latin america's best collections of mexican art, then coffee on the roof with views of the cathedral and centro",""],
+["Biblioteca Palafoxiana","0x85cfc0e7f1758343:0x9ad725ad37964034","2012 2013 2018","nyt 2012/2013/2018 library from 1646, one of the oldest public ones in the americas, three tiers of wood shelves and 45,000+ books",""],
+["Barrio del Artista","0x85cfc0e5b76a1631:0xc2573bf1bb1a9eab","2008 2012","nyt 2008/2012 arcade of closet-size artist studios, go after dinner for outdoor cafes and live music",""],
+["San Juan de Letrán (El Hospitalito)","0x85cfc0e8098474bd:0xfd2f95ddba500d33","2013","nyt 2013 austere church with gory wood statues of christ's wounds and souls in purgatory, the opposite of the rosary chapel",""],
+["Paseo San Francisco Park","0x85cfc0e51322d579:0xce6e06bc42ff2f95","2012","nyt 2012 sculptures and gardens at an old textile factory, newlyweds and quinceañeras come for photos",""],
+["Capilla del Arte UDLAP","0x85cfc0e654db67a5:0x11948c6695aba1b8","2012","nyt 2012 university's loft-like gallery with installations and other art, just off the zócalo",""],
+["Galería del Palacio Municipal","0x85cfc0e79f754ecf:0xb67dc7b4d759636d","2012","nyt 2012 contemporary art inside city hall, sometimes provocative shows",""],
+["Museo Nacional de los Ferrocarriles","0x85cfc0df5f6b715d:0x61ef79ffd984595a","2012","nyt 2012 outdoor train museum by an old station, steam engines and retired rail cars on the lawn, free on sundays","Free Sundays is from 2012, so check before counting on it."],
+["Museo Internacional del Barroco","0x85cfc7690f0154f3:0xbe44259f0bae22c9","2018","nyt 2018 toyo ito building with white sail-like walls and a swirling fountain, baroque art inside","Local press says an arts university moved in in August 2026. Check which galleries are open. The Barroco restaurant is closed."],
+["Zona Histórica de los Fuertes","0x85cfc102302cad79:0x2228baddab20443f","2012","nyt 2012 hilltop forts from the 1862 cinco de mayo battle",""],
+["Fototeca Juan C. Méndez","0x85cfc6af6819d59f:0x57b687a6094a3521","2012","nyt 2012 photography shows, has featured well-known oaxacan photographers","Moved out of the centro to Paseo de los Gigantes. Sources disagree on the address, so call first."]],
+"Day trips":[
+["Zona Arqueológica de Cholula","0x85cfc62f279fb965:0xc8d8587d86195681","2008","nyt 2008 great pyramid, a third larger than giza, climb it or go through the tunnels","Tunnels have been closed for six years. Reopening is announced for January 27, 2027, by appointment."],
+["Santuario de los Remedios","0x85cfc62f19a4da1d:0x8969899faf935c79","2008","nyt 2008 church on top of the pyramid, climb up for the popocatépetl views, try a cup of popo (frothy cocoa and rice drink) on the way down",""],
+["Mercado municipal San Pedro Cholula","0x85cfc89d81470d75:0x368d5c60c2a7a626","2008","nyt 2008 skip the taquerías and go to the quesadilla stands at the back, thick purple tortillas with squash blossom, huitlacoche or chicharrón","The article calls it only the Mercado de Cholula. This is the town's main market."],
+["Santa María Tonantzintla","0x85cfc872009629c9:0x8f7e803fe3dc8e3d","2012","nyt 2012 church with a wild, carnival-like baroque interior, good stop between atlixco and puebla",""],
+["Mercado Benito Juárez, Atlixco","0x85cfb5b61a8bb731:0x1bdcec434bf3913a","2012","nyt 2012 market lunch, barbacoa at barbacoa de marcia, try the cecina, add nopales, tortillas and cheese from other stalls","The stall isn't listed. Cecina Marcia, at Independencia 310 nearby, may be the same people."],
+["Cerro de San Miguel, Atlixco","0x85cfb47cd52dc0f7:0xe4681e8e2e14222c","2012","nyt 2012 hill with a church on top, walk off lunch from the atlixco market",""],
+["Valiente Kitchen Bar, Cholula","0x85cfc7908fcaf08b:0x2380cfb3eed6c502","forbes","forbes 2025 chef eduardo luna (worked at pujol and cosme), contemporary mexican with international influences",""],
+["Sémola Pan y Café, Cholula","0x85cfc62dc8975711:0x2c008aa93084e45c","forbes","forbes 2025 bakery cafe, a standout for seasonal ingredients",""],
+["Feria del Chile en Nogada, Calpan","0x85cfcc945505d9cb:0xf66aef2e01335405","forbes","forbes 2025 small-town festival, best place to try chile en nogada when it's in season, july to september","Only worth the trip during the festival. Look up this year's dates first."]],
+Shop:[
+["Plazuela de los Sapos","0x85cfc0e8857364d1:0xa8581b13e8255bf8","2008 2013 2018","nyt 2008/2013/2018 weekend flea market, mostly cheap, old books, retablos, jewelry, lucky charms, antiques shops around it",""],
+["Antigüedades los Sapos","0x85cfc0e889fc6241:0x594f6750cadecb12","2018","nyt 2018 the antiques store that inspired the flea market outside",""],
+["Mercado El Parián","0x85cfc0e650a29417:0x11077ba00041cd86","2008 2013","nyt 2008/2013 crafts market from the 18th century, textiles, ceramics, ponchos and stalls of local sweets",""],
+["Calle de los Dulces","0x85cfc0e69aadfe43:0x6aa618b0e85bca9a","2013","nyt 2013 street of shops selling the handmade candy puebla is known for",""],
+["Uriarte Talavera","0x85cfc0ded342a95b:0xf631dfdc69122b24","2018","nyt 2018 talavera workshop open since 1824, watch them paint with mule-hair brushes, make your own or shop",""],
+["Taller Talavera de la Reyna","0x85cfc65b15e8d597:0xece34d4095a173fb","2012","nyt 2012 watch artisans turn black clay into painted pottery, call ahead for a tour in english",""],
+["Talavera de la Reyna (Museo Alarca)","0x85cfc6503a7abcf7:0xdc391a28fedc1af6","2012","nyt 2012 yellow cube with sculptures by contemporary artists and traditional artisans, shop has some of the best talavera around","Maps lists it as Talavera de la Reyna. The address and phone match the museum."],
+["Denisse Kuri","0x85cfc6d5e1dbda8b:0x48fd739b42c1806b","2018","nyt 2018 local designer's boutique, embroidered caftans, handwoven vests, sandals and hats, wool rugs and huichol fabrics downstairs",""],
+["Manos de la Tierra","0x85cfc1e8fa2f42b5:0x37ac194645e15ee8","2012","nyt 2012 silver jewelry made with antique talavera and onyx, bright tooled leather bags","Now listed at 6 Sur 304-A, with a second shop at 6 Sur 506."],
+["Tabaquería La Legendaria","0x85cfc0e7d7079eb3:0x90ee9f9eca73c36b","2012","nyt 2012 one-man cigar factory, hand-rolled with tobacco from veracruz or cuba","Now listed at 4 Sur 310, not 5 Oriente 207."],
+["Boot shops on Reforma","0x85cfc155b31de02f:0xebf651bf4f6c1120","2013","nyt 2013 block of stores selling cowboy boots and western shirts, near paseo bravo","The article names no shop. This pin is Chuy Botas, one of several on the block."]],
+Stay:[
+["Hotel La Purificadora","0x85cfc0e53b62cb03:0x998e06ef91ad14b5","2008 2018","nyt 2008/2018 legorreta-designed hotel in an old water-purification factory, go for a drink at the rooftop bar with the skinny pool and church views","The 2008 article also praises the restaurant under chef Enrique Olvera. He may no longer be involved."],
+["Banyan Tree Puebla (was Rosewood)","0x85cfc0e4da4bf447:0x37cc61d3d16b1075","2018 forbes","nyt 2018 used to be the rosewood, royal blue hotel with a giant tiled fountain, a 300-year-old chapel and a bar in an old wash house. forbes 2025 has a market-to-table mole workshop and a chile en nogada cooking class",""],
+["Cartesiano","0x85cfc0e8b2ec9753:0x71f8c58bf7fc4c36","2018","nyt 2018 old tile factory and 18th-century mansion around a palm courtyard, rooftop pool, order the squash tacos",""],
+["Hotel Puebla de Antaño","0x85cfc0e7c91d6e91:0x6997e4f40e1c2ec6","2012","nyt 2012 opulent suites in the old italian consulate, rooftop bar with cathedral views",""],
+["Casareyna","0x85cfc0e581ea2db5:0xdbebcdaa8c39ad25","2012 forbes","nyt 2012 modern, colorful suites with talavera and vintage wood furniture, short walk to the zócalo. forbes 2025 go to eat too, one of the best for mole poblano and pipián, talavera tiles and plates everywhere",""],
+["Hotel El Sueño","0x85cfc10760789f11:0xc9f25b29bae305a9","2013","nyt 2013 where the writer stayed, hotel and spa in the centro",""],
+["Hotel NH Puebla Centro Histórico","0x842d0e7936002fe9:0x888bc680cacd5608","2008","nyt 2008 modern, business-friendly chain hotel near the centro",""],
+["Hotel Real de Cristo","0x85cfc0e58879abc9:0x5093345f78836592","2008","nyt 2008 simple rooms around an airy courtyard in a charming old house","Maps shows no rates, so contact them to confirm they're taking guests."]]
+};
+const GONE=[
+["Sapito Pulquero","2012","Pulque bar. Permanently closed."],
+["La Conjura","2012","Spanish restaurant. Permanently closed."],
+["Siuamej","2012","Textile cooperative. Permanently closed."],
+["Tierra Verde","2012","Pop-art souvenirs. The Los Sapos shop is permanently closed."],
+["Barroco","2018","Restaurant inside the Museo del Barroco. Permanently closed."],
+["La Boutique","2008","Nightclub on the Recta a Cholula. No listing found, probably gone."]
+];
+const ART=[["","All articles"],["2008","NYT 2008"],["2012","NYT 2012"],["2013","NYT 2013"],["2018","NYT 2018"],["forbes","Forbes 2025"],["fw","Food & Wine 2025"]];
+// notes that changed after the first version of the list; shown again if already ticked
+const UPD=new Set(["0x85cfc0ee6acabbc3:0xfbf87c1c2a54522c", "0x85cfc0e804a1f433:0x3987f10bd3f89dee", "0x85cfc0e804c3c455:0xf80efbe8b39d0601", "0x85cfc0e89b16c147:0xbb676c6f34845116", "0x85cfc0e581ea2db5:0xdbebcdaa8c39ad25", "0x85cfc0e4da4bf447:0x37cc61d3d16b1075"]);
+const src=s=>{const k=s.split(" "),y=k.filter(x=>/^\d/.test(x));return[y.length&&"NYT "+y.join(", "),k.includes("forbes")&&"Forbes 2025",k.includes("fw")&&"Food & Wine 2025"].filter(Boolean).join(" · ")};
+const KEY="puebla-saved",$=i=>document.getElementById(i);
+let saved=new Set(),seen=new Set(),art="",hide=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");saved=new Set(Array.isArray(s.saved)?s.saved:[]);seen=new Set(Array.isArray(s.seen)?s.seen:[]);art=ART.some(a=>a[0]===s.art)?s.art:"";hide=!!s.hide}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({saved:[...saved],seen:[...seen],art,hide}))}catch(e){}};
+const el=(t,p,...k)=>{const n=Object.assign(document.createElement(t),p||{});n.append(...k.filter(Boolean));return n};
+const url=p=>"https://www.google.com/maps/place/"+encodeURIComponent(p[0])+"/data=!4m2!3m1!1s"+p[1];
+const copy=(btn,text,note,ok)=>{
+  const was=btn.dataset.label||(btn.dataset.label=btn.textContent);
+  const show=(t,m)=>{btn.textContent=t;$("copy-status").textContent=m;setTimeout(()=>btn.textContent=was,1800)};
+  const fail=()=>{const r=document.createRange();r.selectNodeContents(note);const s=getSelection();s.removeAllRanges();s.addRange(r);show("Press copy","Copying was blocked. The note is selected, so you can copy it yourself.")};
+  try{navigator.clipboard.writeText(text).then(()=>{show("Copied","Note copied");if(ok)ok()},fail)}catch(e){fail()}
+};
+const rows=[],heads=[];
+for(const[cat,ps]of Object.entries(PLACES)){
+  const ul=el("ul");
+  const sec=el("section",{},el("h2",{textContent:cat}),ul);
+  for(const p of ps){
+    const id=p[1],box=el("input",{type:"checkbox",id:"c"+id.replace(/\W/g,""),checked:saved.has(id),ariaLabel:"Saved "+p[0]});
+    const note=el("p",{className:"note",textContent:p[3]});
+    const go=el("a",{className:"go",href:url(p),target:"_blank",rel:"noopener noreferrer",textContent:"Copy and open"});
+    const cp=el("button",{type:"button",textContent:"Copy note"});
+    const mark=()=>{if(saved.has(id)&&UPD.has(id)&&!seen.has(id)){seen.add(id);keep();setTimeout(draw,1900)}};
+    // tick right away, but keep the row open until the copy is confirmed
+    go.addEventListener("click",()=>{
+      box.checked=true;saved.add(id);seen.add(id);keep();li.dataset.hold="1";draw();
+      copy(go,p[3],note,()=>setTimeout(()=>{delete li.dataset.hold;draw()},1900));
+    });
+    cp.addEventListener("click",()=>{copy(cp,p[3],note);mark()});
+    const li=el("li",{},box,el("div",{},el("h3",{},p[0],el("span",{className:"src",textContent:src(p[2])})),UPD.has(id)&&el("p",{className:"flag upd",textContent:"This note changed since you saved the place. Copy it again."}),note,p[4]&&el("p",{className:"flag",textContent:p[4]})),el("div",{className:"act"},go,cp));
+    box.addEventListener("change",()=>{delete li.dataset.hold;if(box.checked){saved.add(id);seen.add(id)}else saved.delete(id);keep();draw()});
+    rows.push({li,p,sec});ul.append(li);
+  }
+  heads.push(sec);$("list").append(sec);
+}
+const gl=$("gone").querySelector("ul");
+const gone=GONE.map(g=>{const li=el("li",{},el("div",{},el("h3",{},g[0],el("span",{className:"src",textContent:"NYT "+g[1]})),el("p",{className:"note",textContent:g[2]})));gl.append(li);return{li,y:g[1]}});
+const chips=ART.map(([v,t])=>{const b=el("button",{type:"button",id:"f"+(v||"all"),textContent:t});b.addEventListener("click",()=>{art=v;keep();draw()});$("bar").append(b);return[b,v]});
+const hb=el("button",{type:"button",id:"hide",textContent:"Hide saved"});hb.addEventListener("click",()=>{hide=!hide;keep();draw()});
+const cnt=el("span",{id:"count"});$("bar").append(hb,cnt);
+function draw(){
+  let shown=0,tot=0,done=0;
+  for(const{li,p}of rows){const m=!art||p[2].split(" ").includes(art),d=saved.has(p[1]);if(m){tot++;if(d)done++}const old=d&&UPD.has(p[1])&&!seen.has(p[1]);li.className=old?"stale":d?"done":"";li.hidden=!m||(hide&&d&&!old&&!li.dataset.hold);if(!li.hidden)shown++}
+  for(const s of heads)s.hidden=![...s.querySelectorAll("li")].some(l=>!l.hidden);
+  for(const g of gone)g.li.hidden=!!art&&g.y!==art;
+  $("gone").hidden=gone.every(g=>g.li.hidden);
+  for(const[b,v]of chips)b.setAttribute("aria-pressed",String(v===art));
+  hb.setAttribute("aria-pressed",String(hide));
+  cnt.textContent=done+" of "+tot+" saved";$("empty").hidden=shown>0;
+}
+draw();
+}
+</script>
+</body>
+</html>

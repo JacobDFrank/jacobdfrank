@@ -1,5 +1,11 @@
 const path = require('path');
 
+exports.onCreateDevServer = ({ app }) => {
+  app.get('/travel-lists/puebla-list/index.html', (req, res) => {
+    res.sendFile(path.resolve(__dirname, 'static/travel-lists/puebla-list/index.html'));
+  });
+};
+
 /** Home content (`src/content/*.md`) uses these fields; project markdown does not, so they must be declared or inference omits them. */
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
