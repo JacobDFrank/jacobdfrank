@@ -11,6 +11,9 @@ const TravelArticles = ({ articles }) => (
         </React.Fragment>
       ))}
     </p>
+    {articles.filter(article => article.disclosure).map(article => (
+      <p key={article.id}>{article.label}: {article.disclosure}</p>
+    ))}
   </footer>
 );
 

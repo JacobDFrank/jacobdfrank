@@ -4,6 +4,7 @@ import TravelArticles from './TravelArticles';
 import TravelFilters from './TravelFilters';
 import TravelPlace from './TravelPlace';
 import TravelSources from './TravelSources';
+import TravelCoverageNote from './TravelCoverageNote';
 
 const TravelChecklist = ({ guide }) => {
   const [state, setState] = useState(emptySavedState);
@@ -50,10 +51,7 @@ const TravelChecklist = ({ guide }) => {
 
   return (
     <div className="travel-checklist">
-      <p className="travel-checklist__instructions">
-        Copy note and open copies the note and opens the place in Google Maps. There, press Save,
-        choose Want to go, and paste the note. Untick a place here to get its note back.
-      </p>
+      <TravelCoverageNote />
       {storageError && <p className="travel-checklist__error" role="alert">{storageError}</p>}
       <TravelFilters
         state={state}

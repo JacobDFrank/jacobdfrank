@@ -67,8 +67,6 @@
     }
 }
 
-.travel-checklist__instructions { max-width: 900px; }
-
 .travel-checklist__group {
     max-width: none;
     margin: 40px 0 0;
@@ -210,6 +208,15 @@
 
 .travel-place__body { min-width: 0; }
 
+.travel-place__area {
+    display: block;
+    margin-top: 8px;
+    font-family: $sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
 .travel-place__sources {
     display: inline-flex;
     flex-wrap: wrap;
@@ -314,7 +321,9 @@
     .travel-checklist h2 { font-size: 26px; }
 
     .travel-checklist h3 { font-size: 20px; }
+}
 
+@media screen and (max-width: 900px) {
     .travel-place {
         grid-template-columns: 44px minmax(0, 1fr);
         gap: 16px 12px;
@@ -331,13 +340,13 @@
     }
 
     .travel-place__body > p {
-        grid-column: 1 / -1;
+        grid-column: 2;
         margin-bottom: 0;
         line-height: 1.65;
     }
 
     .travel-place__actions {
-        grid-column: 1 / -1;
+        grid-column: 2;
         flex-direction: row;
         flex-wrap: wrap;
     }

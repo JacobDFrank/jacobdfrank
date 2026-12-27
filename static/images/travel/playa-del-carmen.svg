@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Playa del Carmen illustrated placeholder</title>
+  <desc id="desc">An abstract Caribbean shoreline with turquoise water, cream sand, a yellow sun, and a purple palm.</desc>
+  <rect width="960" height="640" fill="#59c9d4"/>
+  <circle cx="738" cy="145" r="75" fill="#ffdb45"/>
+  <path d="M0 360Q200 280 480 350T960 315V640H0Z" fill="#077c91"/>
+  <path d="M0 390Q220 310 470 390T960 365V640H0Z" fill="#fff1d6"/>
+  <path d="M125 640Q245 440 315 210" fill="none" stroke="#32115b" stroke-width="28"/>
+  <path d="M315 210Q155 85 45 185Q200 155 315 210ZM315 210Q155 200 95 320Q205 245 315 210ZM315 210Q320 55 465 75Q370 135 315 210ZM315 210Q455 125 540 230Q415 185 315 210ZM315 210Q440 245 455 375Q375 275 315 210Z" fill="#32115b"/>
+  <path d="M500 478Q595 452 690 478M690 530Q775 506 860 530" fill="none" stroke="#e6ba83" stroke-width="8" stroke-linecap="round"/>
+</svg>

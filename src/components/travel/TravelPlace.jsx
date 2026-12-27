@@ -71,6 +71,7 @@ const TravelPlace = ({ place, articles, saved, updated, holding, hidden, disable
             {place.name}
           </a>
           <TravelSources sources={place.sources} articles={articles} />
+          {place.area && <span className="travel-place__area">{place.area}</span>}
         </h3>
         {!collapsed && (
           <>
