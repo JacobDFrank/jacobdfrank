@@ -16,9 +16,13 @@ To build for production, run `gatsby build`.
 
 ## Travel lists
 
-The Puebla checklist is available by direct link at `/travel-lists/puebla/` and is not listed on the homepage. This page uses the portfolio layout and embeds the supplied checklist from `static/travel-lists/puebla-list/index.html`, keeping its styles and behavior separate from the portfolio. A dedicated development-server route serves the same HTML file locally, since Gatsby's default development middleware skips standalone HTML files.
+The location-guide gallery is at `/travel-lists/`, linked from About rather than the homepage project cards. It starts with Puebla at `/travel-lists/puebla/`. The Puebla card uses a temporary tile illustration until a location photo is supplied.
 
-Both the portfolio page and the checklist have `noindex` tags. Travel-list pages are excluded from the sitemap; they are public to anyone with the link, not password-protected. Saved places stay in each visitor's browser under `puebla-saved`. Copying requires HTTPS (or localhost), and the embedded page is allowed to write to the clipboard.
+Guides use the portfolio layout and native React components in `src/components/travel/`: location cards, saved-place controls, place rows, linked source tags, and bottom-of-page citations. There is no article picker. Each row offers **Copy note and open** (copies, opens Maps, and ticks the place) and **Show on map** (opens Maps without copying or ticking). The initial checklist is rendered into the page, without an iframe or a separate loading step. Puebla's places, exact Maps listing IDs, notes, and sources are in `src/data/travel/puebla.json`. The old `/travel-lists/puebla-list/index.html` link redirects to the native page.
+
+Both travel pages have `noindex` tags and all `/travel-lists/**` pages are excluded from the sitemap. They are public to anyone with the link, not password-protected. Existing saved ticks, acknowledged notes, and the hide-saved preference remain compatible with the browser's `puebla-saved` entry; old article-filter choices are ignored so they cannot hide places after the picker is removed. Storage failures are shown on the page; merely opening the guide never overwrites existing saved data. Copying requires HTTPS (or localhost); blocked copying keeps the note open for manual selection.
+
+Run the focused saved-state, filtering, and Maps-link checks with Node 22: `node --experimental-default-type=module --test src/utils/travelLists.test.js`.
 
 ## Who This Repo is For
 

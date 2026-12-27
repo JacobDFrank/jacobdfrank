@@ -1,11 +1,5 @@
 const path = require('path');
 
-exports.onCreateDevServer = ({ app }) => {
-  app.get('/travel-lists/puebla-list/index.html', (req, res) => {
-    res.sendFile(path.resolve(__dirname, 'static/travel-lists/puebla-list/index.html'));
-  });
-};
-
 /** Home content (`src/content/*.md`) uses these fields; project markdown does not, so they must be declared or inference omits them. */
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
@@ -19,7 +13,14 @@ exports.createSchemaCustomization = ({ actions }) => {
 };
 
 exports.createPages = async ({ graphql, actions }) => {
-  const { createPage } = actions;
+  const { createPage, createRedirect } = actions;
+
+  createRedirect({
+    fromPath: '/travel-lists/puebla-list/index.html',
+    toPath: '/travel-lists/puebla/',
+    isPermanent: true,
+    redirectInBrowser: true,
+  });
 
   const results = await graphql(`
     {

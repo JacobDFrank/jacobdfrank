@@ -1,0 +1,834 @@
+{
+  "slug": "puebla",
+  "title": "Puebla",
+  "country": "Mexico",
+  "image": "/images/travel/puebla.svg",
+  "storageKey": "puebla-saved",
+  "description": "76 places to eat, drink, see, shop and stay in and around Puebla, Mexico, from six travel articles, each with a Google Maps link and a short note to copy.",
+  "articles": [
+    {
+      "id": "2008",
+      "label": "NYT 2008",
+      "href": "https://www.nytimes.com/2008/03/09/travel/09hours.html"
+    },
+    {
+      "id": "2012",
+      "label": "NYT 2012",
+      "href": "https://www.nytimes.com/2012/04/22/travel/36-hours-in-puebla-mexico.html"
+    },
+    {
+      "id": "2013",
+      "label": "NYT 2013",
+      "href": "https://www.nytimes.com/2013/09/15/travel/savoring-the-pleasures-of-puebla-mexico.html"
+    },
+    {
+      "id": "2018",
+      "label": "NYT 2018",
+      "href": "https://www.nytimes.com/2018/11/27/t-magazine/puebla-mexico-travel-guide.html"
+    },
+    {
+      "id": "forbes",
+      "label": "Forbes 2025",
+      "href": "https://www.forbes.com/sites/forbestravelguide/2025/02/06/how-to-eat-like-a-local-in-puebla-mexico/"
+    },
+    {
+      "id": "fw",
+      "label": "Food & Wine 2025",
+      "href": "https://foodandwineespanol.com/destinos/guias-de-viaje/24-horas-para-saborear-puebla/"
+    }
+  ],
+  "updatedIds": [
+    "0x85cfc0ee6acabbc3:0xfbf87c1c2a54522c",
+    "0x85cfc0e804a1f433:0x3987f10bd3f89dee",
+    "0x85cfc0e804c3c455:0xf80efbe8b39d0601",
+    "0x85cfc0e89b16c147:0xbb676c6f34845116",
+    "0x85cfc0e581ea2db5:0xdbebcdaa8c39ad25",
+    "0x85cfc0e4da4bf447:0x37cc61d3d16b1075"
+  ],
+  "groups": [
+    {
+      "category": "Eat",
+      "places": [
+        {
+          "name": "El Patio y las Ranas (Las Ranas)",
+          "id": "0x85cfc0e76f6ba4a7:0xececf95756b48044",
+          "sources": [
+            "2012",
+            "2013"
+          ],
+          "note": "nyt 2012/2013 tacos árabes (pork off the spit on flatbread, a puebla original) and spicy, meaty cowboy beans, expect a wait",
+          "warning": ""
+        },
+        {
+          "name": "Fonda La Mexicana",
+          "id": "0x85cfc0dd4dbf59df:0xf3cc6b5e572c342c",
+          "sources": [
+            "2012",
+            "2013"
+          ],
+          "note": "nyt 2012/2013 relaxed family restaurant, locals swear by the mole poblano",
+          "warning": "Now listed at 9 Poniente 103. The articles say 16 de Septiembre 706, but the phone number is the same."
+        },
+        {
+          "name": "El Mural de los Poblanos",
+          "id": "0x85cfc0ee6acabbc3:0xfbf87c1c2a54522c",
+          "sources": [
+            "2013",
+            "2018",
+            "forbes",
+            "fw"
+          ],
+          "note": "nyt 2013/2018 leafy courtyard with a mural of local heroes, a more elegant place for local dishes, get the cemita sampler or chiles en nogada. forbes 2025 one of the best for mole poblano and pipián. food & wine 2025 go for breakfast, get the three-mole enchiladas",
+          "warning": ""
+        },
+        {
+          "name": "Augurio",
+          "id": "0x85cfc0e804a1f433:0x3987f10bd3f89dee",
+          "sources": [
+            "2018",
+            "forbes"
+          ],
+          "note": "nyt 2018 chef angel vázquez, go for his great-grandmother's mole poblano (14 ingredients, no chocolate) and the chanclas. forbes 2025 the banyan tree chef's pick for the best mole in puebla",
+          "warning": ""
+        },
+        {
+          "name": "Intro",
+          "id": "0x85cfc719e2918b6b:0x8a2e410528ec60bd",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 angel vázquez's first restaurant, mixes swedish, thai and other cuisines with flavors he grew up on",
+          "warning": "Well outside the centro, on Atlixcáyotl."
+        },
+        {
+          "name": "Mesón Sacristía de la Compañía",
+          "id": "0x85cfc62abdd0e7ed:0xed089a03276430eb",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 one of the best places for mole poblano, in an 18th-century mansion where nearly all the antiques are for sale, also does cooking classes",
+          "warning": "Maps lists it as a hotel with no rates showing. Call before going for dinner."
+        },
+        {
+          "name": "Hotel Boutique Casona de la China Poblana",
+          "id": "0x85cfc0e63f9efbd9:0xb67da74899886358",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 breakfast in a terra-cotta courtyard, chilaquiles or eggs with huitlacoche, nopal and corn",
+          "warning": "Maps lists only the hotel. Check that the restaurant still serves breakfast."
+        },
+        {
+          "name": "Las Poblanitas del Carmen",
+          "id": "0x85cfc0c226e4fec9:0x32d266f91a8341e9",
+          "sources": [
+            "2008",
+            "2013"
+          ],
+          "note": "nyt 2008/2013 follow the long line for cemitas, sesame roll with meat, poblano peppers, oaxaca cheese, avocado and chipotle",
+          "warning": ""
+        },
+        {
+          "name": "Mercado del Carmen",
+          "id": "0x85cfc1ed70235d75:0x7b290455d3e9f6bf",
+          "sources": [
+            "2008",
+            "2013"
+          ],
+          "note": "nyt 2008/2013 traditional market where locals shop for mole ingredients, known for its cemitas",
+          "warning": ""
+        },
+        {
+          "name": "Taquería Los Ángeles",
+          "id": "0x85cfc0ef586f81f1:0xe8414818be8466ea",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 late-night tacos árabes on the way home",
+          "warning": ""
+        },
+        {
+          "name": "La Oriental (La cuna del taco árabe)",
+          "id": "0x85cfc0e7837f9355:0x82068ffae5a572fa",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 hugely popular family spot for tacos árabes, pork shaved off the spit",
+          "warning": "It has several branches and the article doesn't say which. This one is near the zócalo."
+        },
+        {
+          "name": "Molotes by Jardín del Carmen",
+          "id": "0x85cfc0c2f9c0f00b:0xca2ef7ddfac7bb69",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 writer's favorite food in puebla, women frying mushroom or cheese molotes (like empanadas) in an alley off 16 de septiembre, one block toward the zócalo from here",
+          "warning": "No Maps listing found, so this pin is the garden across from the alley. The vendors may no longer be there."
+        },
+        {
+          "name": "Mercado de Sabores Poblanos",
+          "id": "0x85cfc0d8c4d93e5d:0xdd3934a16551b96e",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 big modern take on a traditional market, stalls with cemitas, sweets and other local dishes, good for lunch",
+          "warning": ""
+        },
+        {
+          "name": "Nuni",
+          "id": "0x85cfc163e849e89f:0xe8f1bf85239d2c6b",
+          "sources": [
+            "fw"
+          ],
+          "note": "food & wine 2025 chef xchel gonzález's contemporary puebla cooking, seasonal menu, get the ecosistema de las chinampas (tamal) and the duck dumplings with mole",
+          "warning": ""
+        },
+        {
+          "name": "Salón Mezcalli",
+          "id": "0x85cfc1f8bdad9acb:0x14d1e0b2d6a24f8e",
+          "sources": [
+            "fw"
+          ],
+          "note": "food & wine 2025 dinner and mezcal from chef liz galicia, one of the best mezcal lists in the city, get the cemita stuffed with chalupas or the chanclas",
+          "warning": ""
+        },
+        {
+          "name": "Antojitos Acapulco",
+          "id": "0x85cfc0dd666d2c61:0xcb39d4a728aa201c",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 best pelonas (fried bread sandwich with shredded beef, lettuce and salsa), just off the zócalo",
+          "warning": ""
+        },
+        {
+          "name": "La Selva",
+          "id": "0x85cfc0e4a5651823:0x957b43d0a1e35a32",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 longtime favorite for chalupas, get the sampler to try the different salsas",
+          "warning": ""
+        },
+        {
+          "name": "El Ranchito",
+          "id": "0x85cfc0e4b7266d1b:0x1f9218e416bda833",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 another longtime favorite for chalupas, near the banyan tree",
+          "warning": ""
+        },
+        {
+          "name": "La Gran Fama",
+          "id": "0x85cfc6267fade5e1:0xdca730b0b08392e7",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 legendary sweets bakery from the 1890s, get tortitas de santa clara (cookies with pumpkin seed glaze) and camotes",
+          "warning": "It has several branches. This one is in the centro, on 6 Oriente."
+        },
+        {
+          "name": "Custodia",
+          "id": "0x85cfc1b37eba2f37:0x218a82de274415d2",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 fine dining at the cartesiano hotel, innovative takes on classic dishes",
+          "warning": ""
+        },
+        {
+          "name": "Restaurante La Noria",
+          "id": "0x85cfc73251300001:0x4c156b4142cc49ad",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 the banyan tree chef's other pick for the best mole in puebla",
+          "warning": "Outside the centro, at 41 Poniente 2120."
+        },
+        {
+          "name": "La Distral",
+          "id": "0x85cfc7001f4fd4af:0x4115d583e37fbb85",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 modern mexican at the grand fiesta americana, go for the mole poblano with chicken",
+          "warning": "Outside the centro, in Angelópolis. Only 3.5 stars on Maps, from 25 reviews."
+        }
+      ]
+    },
+    {
+      "category": "Drink",
+      "places": [
+        {
+          "name": "La Pasita",
+          "id": "0x85cfc0e89b16c147:0xbb676c6f34845116",
+          "sources": [
+            "2008",
+            "2013",
+            "forbes"
+          ],
+          "note": "nyt 2008/2013 tiny bar crammed with knickknacks, get a shot of pasita (raisin liqueur) with goat cheese, or the rompope (eggnog). forbes 2025 oldest and most famous cantina in town",
+          "warning": ""
+        },
+        {
+          "name": "Licorería San Pedrito",
+          "id": "0x85cfc0e804c3c455:0xf80efbe8b39d0601",
+          "sources": [
+            "2018",
+            "forbes"
+          ],
+          "note": "nyt 2018 unfussy cocktail bar with rare mezcals, known for pulque and the grosellita (aguardiente, lemon, gooseberry soda). forbes 2025 makes its own spirits and revives old drinks, try the pasita",
+          "warning": "Forbes links to the Cholula branch. This pin is the one in the centro."
+        },
+        {
+          "name": "Mezcalería Miel de Agave",
+          "id": "0x85cfc0dd3e2ebfcb:0x70c7208878ecca8b",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 one of puebla's excellent, unfussy cocktail bars",
+          "warning": ""
+        },
+        {
+          "name": "Central de Agaves",
+          "id": "0x85cfc786ee99fa9d:0x423dfbd1bdb65784",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 another of puebla's excellent, unfussy cocktail bars",
+          "warning": ""
+        },
+        {
+          "name": "Utopia, Belgian Beer & Bistro",
+          "id": "0x85cfc0c2ac1adc83:0x6b446605e63ba766",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 one of the best beer bars in mexico, 80 bottled beers and belgian pub snacks",
+          "warning": "Now listed at 9 Oriente 6B, not 1B."
+        },
+        {
+          "name": "Breve Espacio Puebla",
+          "id": "0x85cff83d86798a07:0x68f23c1320e7742e",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 art cafe and bar full of books, small stage with anything from brazilian jazz to flamenco",
+          "warning": ""
+        },
+        {
+          "name": "Bar at Hotel Royalty",
+          "id": "0x85c5560e0364a167:0x253dd1c1154fc624",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 order a menjul (mexican mojito) on the front patio, great afternoon people watching on the zócalo",
+          "warning": "The hotel is now voco Royalty. The bar, Los Portales, has no listing of its own."
+        },
+        {
+          "name": "Profética",
+          "id": "0x85dabd965235f3a9:0x3d288ae1b469b3db",
+          "sources": [
+            "2012",
+            "2013"
+          ],
+          "note": "nyt 2012/2013 library, bookstore and cafe in a 16th-century house, nice for breakfast or drinks with friends",
+          "warning": ""
+        },
+        {
+          "name": "Áttico 303",
+          "id": "0x85cfc0e655555555:0x92ea39a17b48eb8",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 modern cocktail bar with cathedral views, get the julio reyes (tequila, ancho reyes, cucumber, mint, lime)",
+          "warning": ""
+        },
+        {
+          "name": "Destilado Urbano",
+          "id": "0x85cfc116ccf23acf:0x8052bc670a201944",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 speakeasy for mexican spirits, seasonal cocktails",
+          "warning": "Maps in English may call it Urban Distillery."
+        },
+        {
+          "name": "Menjurjería Milagros",
+          "id": "0x85cfc7598c6fff17:0xfa8d920e81305a7c",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 contemporary bar with eye-catching cocktails and lots of spots for photos",
+          "warning": "Outside the centro, in Angelópolis."
+        }
+      ]
+    },
+    {
+      "category": "See",
+      "places": [
+        {
+          "name": "Paseo Bravo",
+          "id": "0x85cfc0d98027d0f1:0xba3f348ec7099fcb",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 plaza by Talavera-tiled church and with food carts and a cantina on the other side, good place to sit and hangout",
+          "warning": ""
+        },
+        {
+          "name": "Zócalo de Puebla",
+          "id": "0x85cfc0e79802f289:0x7a4c1293b30a34d6",
+          "sources": [
+            "2008",
+            "2013"
+          ],
+          "note": "nyt 2008/2013 main square with arcades and shady benches, always something to watch",
+          "warning": ""
+        },
+        {
+          "name": "Catedral de Puebla",
+          "id": "0x85cfc6280aa50887:0x5b21261581c701c5",
+          "sources": [
+            "2008",
+            "2013"
+          ],
+          "note": "nyt 2008/2013 look for the dome modeled on st. peter's, the carved onyx saints and the huge pipe organ",
+          "warning": ""
+        },
+        {
+          "name": "Capilla del Rosario",
+          "id": "0x85cfc0e739288d8b:0x11cad2f8a2c13b7f",
+          "sources": [
+            "2013",
+            "2018"
+          ],
+          "note": "nyt 2013/2018 baroque chapel in santo domingo church, nearly every inch is gold leaf, angels, onyx and talavera",
+          "warning": ""
+        },
+        {
+          "name": "Museo Amparo",
+          "id": "0x85cfc0e80ee17c7d:0x81b13f9dfc55a353",
+          "sources": [
+            "2008",
+            "2013",
+            "2018"
+          ],
+          "note": "nyt 2008/2013/2018 one of latin america's best collections of mexican art, then coffee on the roof with views of the cathedral and centro",
+          "warning": ""
+        },
+        {
+          "name": "Biblioteca Palafoxiana",
+          "id": "0x85cfc0e7f1758343:0x9ad725ad37964034",
+          "sources": [
+            "2012",
+            "2013",
+            "2018"
+          ],
+          "note": "nyt 2012/2013/2018 library from 1646, one of the oldest public ones in the americas, three tiers of wood shelves and 45,000+ books",
+          "warning": ""
+        },
+        {
+          "name": "Barrio del Artista",
+          "id": "0x85cfc0e5b76a1631:0xc2573bf1bb1a9eab",
+          "sources": [
+            "2008",
+            "2012"
+          ],
+          "note": "nyt 2008/2012 arcade of closet-size artist studios, go after dinner for outdoor cafes and live music",
+          "warning": ""
+        },
+        {
+          "name": "San Juan de Letrán (El Hospitalito)",
+          "id": "0x85cfc0e8098474bd:0xfd2f95ddba500d33",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 austere church with gory wood statues of christ's wounds and souls in purgatory, the opposite of the rosary chapel",
+          "warning": ""
+        },
+        {
+          "name": "Paseo San Francisco Park",
+          "id": "0x85cfc0e51322d579:0xce6e06bc42ff2f95",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 sculptures and gardens at an old textile factory, newlyweds and quinceañeras come for photos",
+          "warning": ""
+        },
+        {
+          "name": "Capilla del Arte UDLAP",
+          "id": "0x85cfc0e654db67a5:0x11948c6695aba1b8",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 university's loft-like gallery with installations and other art, just off the zócalo",
+          "warning": ""
+        },
+        {
+          "name": "Galería del Palacio Municipal",
+          "id": "0x85cfc0e79f754ecf:0xb67dc7b4d759636d",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 contemporary art inside city hall, sometimes provocative shows",
+          "warning": ""
+        },
+        {
+          "name": "Museo Nacional de los Ferrocarriles",
+          "id": "0x85cfc0df5f6b715d:0x61ef79ffd984595a",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 outdoor train museum by an old station, steam engines and retired rail cars on the lawn, free on sundays",
+          "warning": "Free Sundays is from 2012, so check before counting on it."
+        },
+        {
+          "name": "Museo Internacional del Barroco",
+          "id": "0x85cfc7690f0154f3:0xbe44259f0bae22c9",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 toyo ito building with white sail-like walls and a swirling fountain, baroque art inside",
+          "warning": "Local press says an arts university moved in in August 2026. Check which galleries are open. The Barroco restaurant is closed."
+        },
+        {
+          "name": "Zona Histórica de los Fuertes",
+          "id": "0x85cfc102302cad79:0x2228baddab20443f",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 hilltop forts from the 1862 cinco de mayo battle",
+          "warning": ""
+        },
+        {
+          "name": "Fototeca Juan C. Méndez",
+          "id": "0x85cfc6af6819d59f:0x57b687a6094a3521",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 photography shows, has featured well-known oaxacan photographers",
+          "warning": "Moved out of the centro to Paseo de los Gigantes. Sources disagree on the address, so call first."
+        }
+      ]
+    },
+    {
+      "category": "Day trips",
+      "places": [
+        {
+          "name": "Zona Arqueológica de Cholula",
+          "id": "0x85cfc62f279fb965:0xc8d8587d86195681",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 great pyramid, a third larger than giza, climb it or go through the tunnels",
+          "warning": "Tunnels have been closed for six years. Reopening is announced for January 27, 2027, by appointment."
+        },
+        {
+          "name": "Santuario de los Remedios",
+          "id": "0x85cfc62f19a4da1d:0x8969899faf935c79",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 church on top of the pyramid, climb up for the popocatépetl views, try a cup of popo (frothy cocoa and rice drink) on the way down",
+          "warning": ""
+        },
+        {
+          "name": "Mercado municipal San Pedro Cholula",
+          "id": "0x85cfc89d81470d75:0x368d5c60c2a7a626",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 skip the taquerías and go to the quesadilla stands at the back, thick purple tortillas with squash blossom, huitlacoche or chicharrón",
+          "warning": "The article calls it only the Mercado de Cholula. This is the town's main market."
+        },
+        {
+          "name": "Santa María Tonantzintla",
+          "id": "0x85cfc872009629c9:0x8f7e803fe3dc8e3d",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 church with a wild, carnival-like baroque interior, good stop between atlixco and puebla",
+          "warning": ""
+        },
+        {
+          "name": "Mercado Benito Juárez, Atlixco",
+          "id": "0x85cfb5b61a8bb731:0x1bdcec434bf3913a",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 market lunch, barbacoa at barbacoa de marcia, try the cecina, add nopales, tortillas and cheese from other stalls",
+          "warning": "The stall isn't listed. Cecina Marcia, at Independencia 310 nearby, may be the same people."
+        },
+        {
+          "name": "Cerro de San Miguel, Atlixco",
+          "id": "0x85cfb47cd52dc0f7:0xe4681e8e2e14222c",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 hill with a church on top, walk off lunch from the atlixco market",
+          "warning": ""
+        },
+        {
+          "name": "Valiente Kitchen Bar, Cholula",
+          "id": "0x85cfc7908fcaf08b:0x2380cfb3eed6c502",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 chef eduardo luna (worked at pujol and cosme), contemporary mexican with international influences",
+          "warning": ""
+        },
+        {
+          "name": "Sémola Pan y Café, Cholula",
+          "id": "0x85cfc62dc8975711:0x2c008aa93084e45c",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 bakery cafe, a standout for seasonal ingredients",
+          "warning": ""
+        },
+        {
+          "name": "Feria del Chile en Nogada, Calpan",
+          "id": "0x85cfcc945505d9cb:0xf66aef2e01335405",
+          "sources": [
+            "forbes"
+          ],
+          "note": "forbes 2025 small-town festival, best place to try chile en nogada when it's in season, july to september",
+          "warning": "Only worth the trip during the festival. Look up this year's dates first."
+        }
+      ]
+    },
+    {
+      "category": "Shop",
+      "places": [
+        {
+          "name": "Plazuela de los Sapos",
+          "id": "0x85cfc0e8857364d1:0xa8581b13e8255bf8",
+          "sources": [
+            "2008",
+            "2013",
+            "2018"
+          ],
+          "note": "nyt 2008/2013/2018 weekend flea market, mostly cheap, old books, retablos, jewelry, lucky charms, antiques shops around it",
+          "warning": ""
+        },
+        {
+          "name": "Antigüedades los Sapos",
+          "id": "0x85cfc0e889fc6241:0x594f6750cadecb12",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 the antiques store that inspired the flea market outside",
+          "warning": ""
+        },
+        {
+          "name": "Mercado El Parián",
+          "id": "0x85cfc0e650a29417:0x11077ba00041cd86",
+          "sources": [
+            "2008",
+            "2013"
+          ],
+          "note": "nyt 2008/2013 crafts market from the 18th century, textiles, ceramics, ponchos and stalls of local sweets",
+          "warning": ""
+        },
+        {
+          "name": "Calle de los Dulces",
+          "id": "0x85cfc0e69aadfe43:0x6aa618b0e85bca9a",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 street of shops selling the handmade candy puebla is known for",
+          "warning": ""
+        },
+        {
+          "name": "Uriarte Talavera",
+          "id": "0x85cfc0ded342a95b:0xf631dfdc69122b24",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 talavera workshop open since 1824, watch them paint with mule-hair brushes, make your own or shop",
+          "warning": ""
+        },
+        {
+          "name": "Taller Talavera de la Reyna",
+          "id": "0x85cfc65b15e8d597:0xece34d4095a173fb",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 watch artisans turn black clay into painted pottery, call ahead for a tour in english",
+          "warning": ""
+        },
+        {
+          "name": "Talavera de la Reyna (Museo Alarca)",
+          "id": "0x85cfc6503a7abcf7:0xdc391a28fedc1af6",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 yellow cube with sculptures by contemporary artists and traditional artisans, shop has some of the best talavera around",
+          "warning": "Maps lists it as Talavera de la Reyna. The address and phone match the museum."
+        },
+        {
+          "name": "Denisse Kuri",
+          "id": "0x85cfc6d5e1dbda8b:0x48fd739b42c1806b",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 local designer's boutique, embroidered caftans, handwoven vests, sandals and hats, wool rugs and huichol fabrics downstairs",
+          "warning": ""
+        },
+        {
+          "name": "Manos de la Tierra",
+          "id": "0x85cfc1e8fa2f42b5:0x37ac194645e15ee8",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 silver jewelry made with antique talavera and onyx, bright tooled leather bags",
+          "warning": "Now listed at 6 Sur 304-A, with a second shop at 6 Sur 506."
+        },
+        {
+          "name": "Tabaquería La Legendaria",
+          "id": "0x85cfc0e7d7079eb3:0x90ee9f9eca73c36b",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 one-man cigar factory, hand-rolled with tobacco from veracruz or cuba",
+          "warning": "Now listed at 4 Sur 310, not 5 Oriente 207."
+        },
+        {
+          "name": "Boot shops on Reforma",
+          "id": "0x85cfc155b31de02f:0xebf651bf4f6c1120",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 block of stores selling cowboy boots and western shirts, near paseo bravo",
+          "warning": "The article names no shop. This pin is Chuy Botas, one of several on the block."
+        }
+      ]
+    },
+    {
+      "category": "Stay",
+      "places": [
+        {
+          "name": "Hotel La Purificadora",
+          "id": "0x85cfc0e53b62cb03:0x998e06ef91ad14b5",
+          "sources": [
+            "2008",
+            "2018"
+          ],
+          "note": "nyt 2008/2018 legorreta-designed hotel in an old water-purification factory, go for a drink at the rooftop bar with the skinny pool and church views",
+          "warning": "The 2008 article also praises the restaurant under chef Enrique Olvera. He may no longer be involved."
+        },
+        {
+          "name": "Banyan Tree Puebla (was Rosewood)",
+          "id": "0x85cfc0e4da4bf447:0x37cc61d3d16b1075",
+          "sources": [
+            "2018",
+            "forbes"
+          ],
+          "note": "nyt 2018 used to be the rosewood, royal blue hotel with a giant tiled fountain, a 300-year-old chapel and a bar in an old wash house. forbes 2025 has a market-to-table mole workshop and a chile en nogada cooking class",
+          "warning": ""
+        },
+        {
+          "name": "Cartesiano",
+          "id": "0x85cfc0e8b2ec9753:0x71f8c58bf7fc4c36",
+          "sources": [
+            "2018"
+          ],
+          "note": "nyt 2018 old tile factory and 18th-century mansion around a palm courtyard, rooftop pool, order the squash tacos",
+          "warning": ""
+        },
+        {
+          "name": "Hotel Puebla de Antaño",
+          "id": "0x85cfc0e7c91d6e91:0x6997e4f40e1c2ec6",
+          "sources": [
+            "2012"
+          ],
+          "note": "nyt 2012 opulent suites in the old italian consulate, rooftop bar with cathedral views",
+          "warning": ""
+        },
+        {
+          "name": "Casareyna",
+          "id": "0x85cfc0e581ea2db5:0xdbebcdaa8c39ad25",
+          "sources": [
+            "2012",
+            "forbes"
+          ],
+          "note": "nyt 2012 modern, colorful suites with talavera and vintage wood furniture, short walk to the zócalo. forbes 2025 go to eat too, one of the best for mole poblano and pipián, talavera tiles and plates everywhere",
+          "warning": ""
+        },
+        {
+          "name": "Hotel El Sueño",
+          "id": "0x85cfc10760789f11:0xc9f25b29bae305a9",
+          "sources": [
+            "2013"
+          ],
+          "note": "nyt 2013 where the writer stayed, hotel and spa in the centro",
+          "warning": ""
+        },
+        {
+          "name": "Hotel NH Puebla Centro Histórico",
+          "id": "0x842d0e7936002fe9:0x888bc680cacd5608",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 modern, business-friendly chain hotel near the centro",
+          "warning": ""
+        },
+        {
+          "name": "Hotel Real de Cristo",
+          "id": "0x85cfc0e58879abc9:0x5093345f78836592",
+          "sources": [
+            "2008"
+          ],
+          "note": "nyt 2008 simple rooms around an airy courtyard in a charming old house",
+          "warning": "Maps shows no rates, so contact them to confirm they're taking guests."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Sapito Pulquero",
+      "sources": [
+        "2012"
+      ],
+      "note": "Pulque bar. Permanently closed."
+    },
+    {
+      "name": "La Conjura",
+      "sources": [
+        "2012"
+      ],
+      "note": "Spanish restaurant. Permanently closed."
+    },
+    {
+      "name": "Siuamej",
+      "sources": [
+        "2012"
+      ],
+      "note": "Textile cooperative. Permanently closed."
+    },
+    {
+      "name": "Tierra Verde",
+      "sources": [
+        "2012"
+      ],
+      "note": "Pop-art souvenirs. The Los Sapos shop is permanently closed."
+    },
+    {
+      "name": "Barroco",
+      "sources": [
+        "2018"
+      ],
+      "note": "Restaurant inside the Museo del Barroco. Permanently closed."
+    },
+    {
+      "name": "La Boutique",
+      "sources": [
+        "2008"
+      ],
+      "note": "Nightclub on the Recta a Cholula. No listing found, probably gone."
+    }
+  ]
+}

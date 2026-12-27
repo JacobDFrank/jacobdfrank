@@ -11,7 +11,7 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        excludes: ['/travel-lists/**'],
+        excludes: ['/travel-lists/', '/travel-lists/**'],
       },
     },
     'gatsby-plugin-image',

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="tiles" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#fff8ec"/>
+      <g fill="#1b3fae">
+        <path d="M0 0h30A30 30 0 0 1 0 30zM100 0v30A30 30 0 0 1 70 0zM0 100V70a30 30 0 0 1 30 30zM100 100H70a30 30 0 0 1 30-30z"/>
+        <path d="M50 10q14 20 0 34q-14-14 0-34zM50 90q14-20 0-34q-14 14 0 34zM10 50q20-14 34 0q-14 14-34 0zM90 50q-20-14-34 0q14 14 34 0z"/>
+      </g>
+      <circle cx="50" cy="50" r="8" fill="#f6b81a"/>
+      <g fill="#f6b81a">
+        <circle cx="27" cy="27" r="4"/><circle cx="73" cy="27" r="4"/>
+        <circle cx="27" cy="73" r="4"/><circle cx="73" cy="73" r="4"/>
+      </g>
+      <path d="M0 0h100v100H0z" fill="none" stroke="#c6d0f2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#tiles)"/>
+</svg>

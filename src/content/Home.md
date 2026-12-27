@@ -13,8 +13,8 @@ about2: >-
     graduated from <a href="https://www.rit.edu/academicaffairs/sois/">the School
     of Individualized Studies</a> where I spent most of my time managing and
     working on a <a href="https://www.jacobdfrank.com/projects/tawOrgSite">yearly
-    design conference</a> with some inspiring faculty and students. I keep a list
-    of <a href="/projects/MyDesignResources">design resources</a> for anyone interested in getting into the field
+    design conference</a>. I keep a list of <a href="/projects/MyDesignResources">design resources</a>
+    for anyone interested and <a href="/travel-lists/">location guides</a> from some of my travelling.
 
     I spend the rest of my time cooking, eating too much fruit, climbing and gallery hopping.
 ---
