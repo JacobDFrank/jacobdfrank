@@ -24,6 +24,10 @@ Both travel pages have `noindex` tags and all `/travel-lists/**` pages are exclu
 
 Run the focused saved-state, filtering, and Maps-link checks with Node 22: `node --experimental-default-type=module --test src/utils/travelLists.test.js`.
 
+Place titles are white underlined Maps links. On narrow screens, notes and actions use the full row width, with stacked actions at the smallest widths. `TravelCheckbox` provides an outlined unchecked box and a high-contrast checked state while retaining a native keyboard-accessible input. Source tags wrap with 8px gaps in both directions.
+
+The site uses the native cursor; `OrangeJuiceCursor` only adds the orange juice burst at mouse-click positions, respecting touch input and reduced-motion preferences.
+
 ## Who This Repo is For
 
 This repo is mostly for me. I, like many of you, host my code on GitHub for reasons of portability, ease of work, and peace of mind. Beyond my own needs, I have also open-sourced this repo for you, the reader (and most likely developer), to explore the things that make my site tick.

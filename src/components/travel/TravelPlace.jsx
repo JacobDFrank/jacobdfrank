@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getMapsUrl } from '../../utils/travelLists';
 import TravelSources from './TravelSources';
+import TravelCheckbox from './TravelCheckbox';
 
 const TravelPlace = ({ place, articles, saved, updated, holding, hidden, disabled, onToggle, onHold, onFinish, onSeen }) => {
   const noteRef = useRef(null);
@@ -52,24 +53,23 @@ const TravelPlace = ({ place, articles, saved, updated, holding, hidden, disable
 
   return (
     <li className={`travel-place${collapsed ? ' travel-place--saved' : ''}`} hidden={hidden}>
-      <label className="travel-place__check">
-        <input
-          type="checkbox"
-          aria-label={`Saved ${place.name}`}
-          checked={saved}
-          disabled={disabled}
-          onChange={event => {
-            requestRef.current += 1;
-            clearTimeout(timerRef.current);
-            setFeedback('');
-            setError('');
-            onToggle(place.id, event.target.checked);
-          }}
-        />
-      </label>
+      <TravelCheckbox
+        name={place.name}
+        checked={saved}
+        disabled={disabled}
+        onChange={event => {
+          requestRef.current += 1;
+          clearTimeout(timerRef.current);
+          setFeedback('');
+          setError('');
+          onToggle(place.id, event.target.checked);
+        }}
+      />
       <div className="travel-place__body">
         <h3>
-          {place.name}
+          <a className="travel-place__title-link" href={getMapsUrl(place)} target="_blank" rel="noopener noreferrer">
+            {place.name}
+          </a>
           <TravelSources sources={place.sources} articles={articles} />
         </h3>
         {!collapsed && (
